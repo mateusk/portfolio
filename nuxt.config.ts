@@ -20,4 +20,16 @@ export default defineNuxtConfig({
       include: ["@vue/devtools-core", "@vue/devtools-kit"],
     },
   },
+  hooks: {
+    // ponytail: @nuxt/vite-builder 4.7.1 still sets css.devSourcemap, which
+    // Vite 8.4 deprecated. Move it to dev.sourcemap.css; drop this hook once
+    // Nuxt does it itself.
+    "vite:extendConfig"(config) {
+      const value = config.css?.devSourcemap;
+      if (value === undefined) return;
+      delete config.css!.devSourcemap;
+      const dev = ((config as any).dev ??= {});
+      dev.sourcemap = { ...(typeof dev.sourcemap === "object" ? dev.sourcemap : {}), css: value };
+    },
+  },
 });
