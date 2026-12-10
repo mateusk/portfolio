@@ -11,6 +11,8 @@ const { navigate } = await useScrollChainNavigation();
     v-if="page"
     class="bio-hero"
   >
+    <ShaderBackground />
+
     <div class="bio-hero__inner">
       <div class="headline">
         <h1>{{ page.headline }}</h1>
@@ -45,6 +47,7 @@ const { navigate } = await useScrollChainNavigation();
 }
 
 .bio-hero__inner {
+  position: relative;
   width: 100%;
   max-width: var(--content-max-width);
   margin: 0 auto;
