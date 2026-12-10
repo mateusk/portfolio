@@ -4,6 +4,8 @@ defineProps<{
   image: string
   alt?: string
 }>()
+
+const imageFailed = ref(false)
 </script>
 
 <template>
@@ -14,7 +16,12 @@ defineProps<{
       <span />
     </div>
     <div class="device-mockup__screen">
-      <NuxtImg :src="image" :alt="alt ?? ''" />
+      <NuxtImg
+        v-if="!imageFailed"
+        :src="image"
+        :alt="alt ?? ''"
+        @error="imageFailed = true"
+      />
     </div>
   </div>
 </template>
@@ -59,6 +66,25 @@ defineProps<{
 .device-mockup__screen {
   overflow: hidden;
   border-radius: inherit;
+  /* Keeps the frame's shape even before a real screenshot is in place —
+     without this, the frame's height comes entirely from the loaded
+     image's own intrinsic size and collapses when there's no image. */
+  aspect-ratio: 16 / 10;
+}
+
+.device-mockup--tablet .device-mockup__screen {
+  aspect-ratio: 4 / 3;
+}
+
+.device-mockup--phone .device-mockup__screen {
+  aspect-ratio: 9 / 19.5;
+}
+
+.device-mockup__screen :deep(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .device-mockup--tablet .device-mockup__screen,

@@ -15,6 +15,8 @@ interface Artwork {
 defineProps<{
   artwork: Artwork
 }>()
+
+const failedImages = reactive(new Set<number>())
 </script>
 
 <template>
@@ -35,12 +37,18 @@ defineProps<{
     </div>
 
     <div v-if="artwork.images.length" class="artwork-showcase__gallery">
-      <NuxtImg
+      <div
         v-for="(item, index) in artwork.images"
         :key="index"
-        :src="item.image"
-        :alt="item.alt ?? ''"
-      />
+        class="artwork-showcase__gallery-item"
+      >
+        <NuxtImg
+          v-if="!failedImages.has(index)"
+          :src="item.image"
+          :alt="item.alt ?? ''"
+          @error="failedImages.add(index)"
+        />
+      </div>
     </div>
   </section>
 </template>
@@ -86,8 +94,17 @@ defineProps<{
   gap: var(--space-md);
 }
 
-.artwork-showcase__gallery img {
-  width: 100%;
+.artwork-showcase__gallery-item {
+  aspect-ratio: 3 / 2;
+  background: var(--color-bg-elevated);
   border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.artwork-showcase__gallery-item :deep(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 </style>

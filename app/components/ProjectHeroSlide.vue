@@ -6,12 +6,19 @@ defineProps<{
   tags: string[]
   liveUrl?: string
 }>()
+
+const imageFailed = ref(false)
 </script>
 
 <template>
   <section class="project-hero-slide">
     <div class="project-hero-slide__media">
-      <NuxtImg :src="heroImage" alt="" />
+      <NuxtImg
+        v-if="!imageFailed"
+        :src="heroImage"
+        alt=""
+        @error="imageFailed = true"
+      />
     </div>
     <div class="project-hero-slide__vignette" />
 
