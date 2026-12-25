@@ -1,5 +1,20 @@
 import { defineContentConfig, defineCollection, z } from '@nuxt/content'
 
+const image = z.object({
+  image: z.string(),
+  alt: z.string().optional(),
+  // Pixel size of the file. Reserves the right space before the image loads.
+  width: z.number().optional(),
+  height: z.number().optional(),
+})
+
+// The markdown text below the front matter.
+const body = z.object({
+  type: z.string(),
+  children: z.any(),
+  toc: z.any(),
+})
+
 export default defineContentConfig({
   collections: {
     projects: defineCollection({
@@ -8,20 +23,22 @@ export default defineContentConfig({
       schema: z.object({
         slug: z.string(),
         title: z.string(),
-        tagline: z.string(),
-        description: z.string(),
-        client: z.string().optional(),
-        developedAt: z.string().optional(),
-        designCredits: z.string().optional(),
-        tags: z.array(z.string()),
+        tagline: z.string().optional(),
+        subtitle: z.string().optional(),
+        year: z.string().optional(),
+        body,
+        tags: z.array(z.string()).optional(),
         liveUrl: z.string().optional(),
         order: z.number(),
         heroImage: z.string(),
-        gallery: z.array(z.object({
-          device: z.enum(['desktop', 'tablet', 'phone']),
-          image: z.string(),
-          alt: z.string().optional(),
+        // Images with a device are shown in its frame, the others float.
+        gallery: z.array(image.extend({
+          device: z.enum(['desktop', 'tablet', 'phone']).optional(),
         })),
+        credits: z.array(z.object({
+          role: z.string(),
+          name: z.string(),
+        })).optional(),
       }),
     }),
     artworks: defineCollection({
@@ -30,14 +47,11 @@ export default defineContentConfig({
       schema: z.object({
         slug: z.string(),
         title: z.string(),
-        description: z.string(),
+        body,
         medium: z.string().optional(),
         year: z.string().optional(),
         order: z.number(),
-        images: z.array(z.object({
-          image: z.string(),
-          alt: z.string().optional(),
-        })),
+        images: z.array(image),
       }),
     }),
     pages: defineCollection({
