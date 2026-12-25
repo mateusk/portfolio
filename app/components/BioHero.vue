@@ -3,6 +3,27 @@ const { data: page } = await useAsyncData("page-about", () =>
   queryCollection("pages").path("/about").first(),
 );
 
+// Every image in the portfolio, for the background to pick from.
+const { data: portfolioImages } = await useAsyncData("portfolio-images", async () => {
+  const [projects, artworks] = await Promise.all([
+    queryCollection("projects").select("heroImage", "gallery").all(),
+    queryCollection("artworks").select("images").all(),
+  ]);
+  return [
+    // Not tied to a project page yet.
+    "/images/background/tablet.jpg",
+    "/images/background/map.jpg",
+    ...projects.flatMap(({ heroImage, gallery }) => [heroImage, ...gallery.map(({ image }) => image)]),
+    ...artworks.flatMap(({ images }) => images.map(({ image }) => image)),
+  ];
+});
+
+// Blurred anyway, so a modest size is plenty.
+const img = useImage();
+const backgroundImages = computed(() =>
+  (portfolioImages.value ?? []).map((src) => img(src, { width: 1280, quality: 75 })),
+);
+
 const { navigate } = await useScrollChainNavigation();
 </script>
 
@@ -11,7 +32,7 @@ const { navigate } = await useScrollChainNavigation();
     v-if="page"
     class="bio-hero"
   >
-    <ShaderBackground />
+    <ShaderBackground :images="backgroundImages" />
 
     <div class="bio-hero__inner">
       <div class="headline">
