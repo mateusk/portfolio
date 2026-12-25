@@ -1,28 +1,14 @@
 <script setup lang="ts">
-interface GalleryItem {
-  device: 'desktop' | 'tablet' | 'phone'
-  image: string
-  alt?: string
-}
-
-interface Project {
-  title: string
-  tagline: string
-  description: string
-  client?: string
-  developedAt?: string
-  designCredits?: string
-  tags: string[]
-  liveUrl?: string
-  heroImage: string
-  gallery: GalleryItem[]
-}
+import type { ProjectsCollectionItem } from '@nuxt/content'
 
 const props = defineProps<{
-  project: Project
+  project: ProjectsCollectionItem
   nextTitle?: string
   nextPath?: string
 }>()
+
+const framedImages = computed(() => props.project.gallery.filter(item => item.device))
+const floatingImages = computed(() => props.project.gallery.filter(item => !item.device))
 
 const tickCount = computed(() => 2 + props.project.gallery.length)
 </script>
@@ -33,24 +19,31 @@ const tickCount = computed(() => 2 + props.project.gallery.length)
 
     <ProjectHeroSlide
       :hero-image="project.heroImage"
-      :tagline="project.tagline"
-      :description="project.description"
+      :heading="project.tagline ?? project.title"
+      :subtitle="project.subtitle"
+      :year="project.year"
       :tags="project.tags"
       :live-url="project.liveUrl"
-    />
+    >
+      <ContentRenderer :value="project" />
+    </ProjectHeroSlide>
 
     <section
-      v-for="(item, index) in project.gallery"
+      v-for="(item, index) in framedImages"
       :key="index"
       class="project-case-study__gallery-slide"
     >
-      <DeviceMockup :device="item.device" :image="item.image" :alt="item.alt" />
+      <DeviceMockup :device="item.device!" :image="item.image" :alt="item.alt" />
     </section>
 
+    <FloatingGallery
+      v-if="floatingImages.length"
+      :images="floatingImages"
+      :seed="project.slug"
+    />
+
     <ProjectCreditsSlide
-      :client="project.client"
-      :developed-at="project.developedAt"
-      :design-credits="project.designCredits"
+      :credits="project.credits"
       :next-title="nextTitle"
       :next-path="nextPath"
     />

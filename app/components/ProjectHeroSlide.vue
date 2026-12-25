@@ -1,9 +1,10 @@
 <script setup lang="ts">
 defineProps<{
   heroImage: string
-  tagline: string
-  description: string
-  tags: string[]
+  heading: string
+  subtitle?: string
+  year?: string
+  tags?: string[]
   liveUrl?: string
 }>()
 
@@ -23,12 +24,19 @@ const imageFailed = ref(false)
     <div class="project-hero-slide__vignette" />
 
     <div class="project-hero-slide__content">
-      <h2 class="project-hero-slide__tagline">{{ tagline }}</h2>
+      <div>
+        <h2 class="project-hero-slide__heading">{{ heading }}</h2>
+        <p v-if="subtitle || year" class="label project-hero-slide__meta">
+          {{ [subtitle, year].filter(Boolean).join(', ') }}
+        </p>
+      </div>
 
       <div class="project-hero-slide__details">
-        <p class="project-hero-slide__description">{{ description }}</p>
+        <div class="project-hero-slide__description prose">
+          <slot />
+        </div>
 
-        <div v-if="tags.length" class="project-hero-slide__tags">
+        <div v-if="tags?.length" class="project-hero-slide__tags">
           <TagPill v-for="tag in tags" :key="tag">{{ tag }}</TagPill>
         </div>
 
@@ -66,7 +74,7 @@ const imageFailed = ref(false)
 }
 
 .project-hero-slide__vignette {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, var(--color-vignette) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 100%);
 }
 
 .project-hero-slide__content {
@@ -79,7 +87,7 @@ const imageFailed = ref(false)
   margin: 0 auto;
 }
 
-.project-hero-slide__tagline {
+.project-hero-slide__heading {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: var(--text-display);
@@ -87,6 +95,11 @@ const imageFailed = ref(false)
   margin: 0;
   max-width: 22rem;
   min-width: 0;
+}
+
+.project-hero-slide__meta {
+  color: var(--color-fg-muted);
+  margin: var(--space-sm) 0 0;
 }
 
 .project-hero-slide__details {
@@ -100,7 +113,6 @@ const imageFailed = ref(false)
 
 .project-hero-slide__description {
   color: var(--color-fg-muted);
-  margin: 0;
 }
 
 .project-hero-slide__tags {

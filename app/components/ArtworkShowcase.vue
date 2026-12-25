@@ -1,29 +1,16 @@
 <script setup lang="ts">
-interface ArtworkImage {
-  image: string
-  alt?: string
-}
-
-interface Artwork {
-  title: string
-  description: string
-  medium?: string
-  year?: string
-  images: ArtworkImage[]
-}
+import type { ArtworksCollectionItem } from '@nuxt/content'
 
 defineProps<{
-  artwork: Artwork
+  artwork: ArtworksCollectionItem
 }>()
-
-const failedImages = reactive(new Set<number>())
 </script>
 
 <template>
   <section class="artwork-showcase">
     <div class="artwork-showcase__intro">
       <h2>{{ artwork.title }}</h2>
-      <p class="artwork-showcase__description">{{ artwork.description }}</p>
+      <ContentRenderer class="artwork-showcase__description prose" :value="artwork" />
       <dl v-if="artwork.medium || artwork.year" class="artwork-showcase__meta">
         <template v-if="artwork.medium">
           <dt class="label">Medium</dt>
@@ -36,34 +23,24 @@ const failedImages = reactive(new Set<number>())
       </dl>
     </div>
 
-    <div v-if="artwork.images.length" class="artwork-showcase__gallery">
-      <div
-        v-for="(item, index) in artwork.images"
-        :key="index"
-        class="artwork-showcase__gallery-item"
-      >
-        <NuxtImg
-          v-if="!failedImages.has(index)"
-          :src="item.image"
-          :alt="item.alt ?? ''"
-          @error="failedImages.add(index)"
-        />
-      </div>
-    </div>
+    <FloatingGallery
+      v-if="artwork.images.length"
+      :images="artwork.images"
+      :seed="artwork.slug"
+    />
   </section>
 </template>
 
 <style scoped>
-.artwork-showcase {
-  max-width: var(--content-max-width);
+.artwork-showcase__intro {
+  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
   margin: 0 auto;
   padding: var(--page-gutter);
-  padding-bottom: var(--space-xl);
+  padding-top: calc(var(--page-gutter) * 4);
 }
 
-.artwork-showcase__intro {
+.artwork-showcase__intro > * {
   max-width: 36rem;
-  margin-bottom: var(--space-xl);
 }
 
 .artwork-showcase__intro h2 {
@@ -87,24 +64,5 @@ const failedImages = reactive(new Set<number>())
 .artwork-showcase__meta dd {
   margin: 0;
   font-family: var(--font-serif);
-}
-
-.artwork-showcase__gallery {
-  display: grid;
-  gap: var(--space-md);
-}
-
-.artwork-showcase__gallery-item {
-  aspect-ratio: 3 / 2;
-  background: var(--color-bg-elevated);
-  border-radius: 0.25rem;
-  overflow: hidden;
-}
-
-.artwork-showcase__gallery-item :deep(img) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 </style>
