@@ -10,6 +10,9 @@ const { data: portfolioImages } = await useAsyncData("portfolio-images", async (
     queryCollection("artworks").select("images").all(),
   ]);
   return [
+    // Not tied to a project page yet.
+    "/images/background/tablet.jpg",
+    "/images/background/map.jpg",
     ...projects.flatMap(({ heroImage, gallery }) => [heroImage, ...gallery.map(({ image }) => image)]),
     ...artworks.flatMap(({ images }) => images.map(({ image }) => image)),
   ];
