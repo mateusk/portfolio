@@ -10,6 +10,7 @@ tags:
   - Art Residency
 order: 2
 video: https://youtu.be/RdJprRladDI
+secondVideo: https://youtu.be/0Hc7zFyUvXA
 heroImage: /images/artworks/medium/installation.jpg
 gallery:
   - image: /images/artworks/medium/installation.jpg

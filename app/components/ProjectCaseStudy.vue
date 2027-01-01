@@ -81,6 +81,12 @@ const body = computed(() => splitQuotes(props.project.body))
       :seed="project.slug"
     />
 
+    <VideoPlayer
+      v-if="project.secondVideo"
+      :src="project.secondVideo"
+      :title="`Second video of ${project.title}`"
+    />
+
     <ProjectCreditsSlide
       :seed="project.slug"
       :credits="project.credits"

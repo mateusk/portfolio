@@ -34,6 +34,8 @@ const work = z.object({
   loopVideo: z.object({ src: z.string(), image: z.string() }).optional(),
   // This one has controls.
   video: z.string().optional(),
+  // So does this one, which comes after the gallery.
+  secondVideo: z.string().optional(),
   // Images with a device are shown in its frame, the others float.
   gallery: z.array(image.extend({
     device: z.enum(['desktop', 'laptop', 'tablet', 'phone']).optional(),
