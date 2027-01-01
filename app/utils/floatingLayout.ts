@@ -13,7 +13,7 @@ export interface FloatingItem {
 
 // Small seeded generator (mulberry32). The server and the browser must agree
 // on the "random" layout, otherwise hydration would not match.
-function seededRandom(seed: string) {
+export function seededRandom(seed: string) {
   let state = 0
   for (const char of seed) state = Math.imul(state, 31) + char.charCodeAt(0) | 0
   return () => {

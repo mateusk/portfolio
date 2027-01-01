@@ -47,6 +47,7 @@ const work = z.object({
   credits: z.array(z.object({
     role: z.string(),
     name: z.string(),
+    link: z.string().optional(),
   })).optional(),
 })
 

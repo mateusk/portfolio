@@ -17,38 +17,7 @@ const failedImages = reactive(new Set<number>())
 
 const gallery = ref<HTMLElement>()
 const items = ref<HTMLElement[]>([])
-let frame = 0
-
-// Each image is at its layout position when it crosses the middle of the
-// screen, and drifts away from it by `speed` px for every px scrolled.
-function update() {
-  frame = 0
-  if (!gallery.value) return
-  const viewport = window.innerHeight
-  const top = gallery.value.getBoundingClientRect().top
-  items.value.forEach((el, index) => {
-    const distance = top + el.offsetTop + el.offsetHeight / 2 - viewport / 2
-    const clamped = Math.max(-viewport, Math.min(viewport, distance))
-    el.style.translate = `0 ${clamped * (layout.value[index]?.speed ?? 0)}px`
-  })
-}
-
-function requestUpdate() {
-  frame ||= requestAnimationFrame(update)
-}
-
-onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  update()
-  window.addEventListener('scroll', requestUpdate, { passive: true })
-  window.addEventListener('resize', requestUpdate, { passive: true })
-})
-
-onBeforeUnmount(() => {
-  cancelAnimationFrame(frame)
-  window.removeEventListener('scroll', requestUpdate)
-  window.removeEventListener('resize', requestUpdate)
-})
+useScrollDrift(gallery, items, index => layout.value[index]?.speed ?? 0)
 
 function itemStyle(item: FloatingImage, index: number) {
   const place = layout.value[index]!

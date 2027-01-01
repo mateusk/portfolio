@@ -20,14 +20,13 @@ const framedSlides = computed(() => {
 })
 const floatingImages = computed(() => props.project.gallery.filter(item => !item.device))
 
-const tickCount = computed(() => 2 + framedSlides.value.length + floatingImages.value.length)
+// Quotes get a place of their own, after the video.
+const body = computed(() => splitQuotes(props.project.body))
 </script>
 
 <template>
-  <div class="project-case-study">
+  <div class="project-case-study" :style="{ '--line-x': `${linePosition(project.slug)}vw` }">
     <ProjectBackground :image="project.heroImage" :video="project.heroVideo" />
-
-    <SpineTimeline :label="project.title" :ticks="tickCount" />
 
     <ProjectHeroSlide
       :heading="project.tagline ?? project.title"
@@ -36,7 +35,7 @@ const tickCount = computed(() => 2 + framedSlides.value.length + floatingImages.
       :tags="project.tags"
       :live-url="project.liveUrl"
     >
-      <ContentRenderer :value="project" />
+      <ContentRenderer :value="body.text" />
     </ProjectHeroSlide>
 
     <VideoPlayer
@@ -55,6 +54,10 @@ const tickCount = computed(() => 2 + framedSlides.value.length + floatingImages.
       />
       <VideoPlayer :src="project.loopVideo.src" :title="`Video of ${project.title}`" :controls="false" loop />
     </div>
+
+    <FloatingQuote v-if="body.quotes">
+      <ContentRenderer :value="body.quotes" />
+    </FloatingQuote>
 
     <section
       v-for="(slide, index) in framedSlides"
@@ -79,10 +82,14 @@ const tickCount = computed(() => 2 + framedSlides.value.length + floatingImages.
     />
 
     <ProjectCreditsSlide
+      :seed="project.slug"
       :credits="project.credits"
       :next-title="nextTitle"
       :next-path="nextPath"
     />
+
+    <!-- Last, so that it covers the hero's darkened background. -->
+    <ProjectLine />
   </div>
 </template>
 

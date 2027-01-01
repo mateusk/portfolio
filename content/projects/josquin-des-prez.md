@@ -8,7 +8,7 @@ tags:
   - Nuxt
   - CMS
 order: 1
-heroImage: /images/projects/josquin-des-prez/screens-grid.webp
+heroImage: /images/projects/josquin-des-prez/the-masses.webp
 gallery:
   - device: laptop
     image: /images/projects/josquin-des-prez/art-guide.webp
@@ -48,6 +48,7 @@ credits:
     name: Pierre Boulez Saal Berlin
   - role: Developed at
     name: NEEEU Spaces
+    link: https://neeeu.io
   - role: Design
     name: Emma Boileau, Javier Soto Morras
 ---
