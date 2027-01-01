@@ -2,9 +2,6 @@
 const { isOpen, toggle } = useNavOverlay();
 
 const motionPaused = useMotionPaused();
-const route = useRoute();
-// The pages with a moving background or silent videos.
-const hasMotion = computed(() => /^\/($|projects\/|artworks\/)/.test(route.path));
 </script>
 
 <template>
@@ -15,12 +12,12 @@ const hasMotion = computed(() => /^\/($|projects\/|artworks\/)/.test(route.path)
     <NuxtLink
       to="/"
       class="app-header__logo"
-      aria-label="Home"
+      aria-label="About"
     >
       <Logo :color="isOpen ? 'dark' : 'light'" />
     </NuxtLink>
     <button
-      v-if="hasMotion && !isOpen"
+      v-if="!isOpen"
       type="button"
       class="app-header__motion"
       :aria-label="motionPaused ? 'Play motion' : 'Pause motion'"

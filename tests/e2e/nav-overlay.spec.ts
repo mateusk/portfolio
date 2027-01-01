@@ -21,3 +21,16 @@ test('a link opens the next project at its top', async ({ page, goto }) => {
   await page.waitForURL('**/projects/your-story-matters')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
 })
+
+test('the home page is called About, and replaces the old about and contact pages', async ({ page, goto }) => {
+  await goto('/artworks/monomyth', { waitUntil: 'hydration' })
+  await page.locator('.app-header__toggle').click()
+  await expect(page.locator('.nav-overlay').getByRole('link', { name: 'Contact' })).toHaveCount(0)
+  await page.locator('.nav-overlay').getByRole('link', { name: 'About' }).click()
+  await expect(page).toHaveURL(/:\d+\/$/)
+
+  for (const path of ['/about', '/contact']) {
+    await goto(path)
+    await expect(page).toHaveURL(/:\d+\/$/)
+  }
+})

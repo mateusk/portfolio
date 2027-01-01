@@ -20,6 +20,11 @@ export default defineNuxtConfig({
     ],
   },
   devtools: { enabled: true },
+  // Both are part of the home page now.
+  routeRules: {
+    "/about": { redirect: "/" },
+    "/contact": { redirect: "/" },
+  },
   compatibilityDate: "2024-04-03",
   hooks: {
     // ponytail: @nuxt/vite-builder 4.7.1 still sets css.devSourcemap, which

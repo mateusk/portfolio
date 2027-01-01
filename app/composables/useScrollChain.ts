@@ -12,11 +12,13 @@ export async function useChainSequence() {
       queryCollection('artworks').select('slug', 'title', 'order').order('order', 'ASC').all(),
     ])
 
+    // The home page comes back at the end, so that the pages go round.
+    const about = { path: '/', title: 'About' }
     return [
-      { path: '/', title: 'Home' },
+      about,
       ...projects.map(project => ({ path: `/projects/${project.slug}`, title: project.title })),
       ...artworks.map(artwork => ({ path: `/artworks/${artwork.slug}`, title: artwork.title })),
-      { path: '/contact', title: 'Contact' },
+      about,
     ] satisfies ChainEntry[]
   })
 }
