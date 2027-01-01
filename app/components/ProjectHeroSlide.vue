@@ -40,6 +40,8 @@ defineProps<{
   display: flex;
   align-items: flex-end;
   padding: var(--page-gutter);
+  /* Keeps texts taller than the screen clear of the header. */
+  padding-top: calc(var(--page-gutter) * 4);
   padding-bottom: var(--space-xl);
 }
 

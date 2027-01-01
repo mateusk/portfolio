@@ -3,7 +3,7 @@
 // the first screen of scrolling it zooms out, loses its colour and sharpness,
 // and fades into the grainy shader version of the same image.
 const props = defineProps<{
-  image: string
+  image?: string
   video?: string
 }>()
 
@@ -13,7 +13,7 @@ const HERO_SIZES = 'sm:250vw md:100vw lg:100vw xl:100vw 2xl:100vw'
 
 const img = useImage()
 // Blurred anyway, so a modest size is plenty.
-const shaderImages = computed(() => [img(props.image, { width: 1280, quality: 75 })])
+const shaderImages = computed(() => props.image ? [img(props.image, { width: 1280, quality: 75 })] : [])
 
 const direction = useScrollDirection()
 const imageFailed = ref(false)
@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
     <div v-show="progress < 1" class="project-background__hero">
       <div class="project-background__media">
         <NuxtImg
-          v-if="!imageFailed"
+          v-if="image && !imageFailed"
           :src="image"
           alt=""
           :sizes="HERO_SIZES"

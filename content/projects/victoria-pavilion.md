@@ -41,20 +41,20 @@ credits:
     name: Josue Ibañez & Hotpixel team
   - role: Architectural Design
     name: Felipe Linares & Pipeline team
-  - role: Motion design
+  - role: Motion Design
     name: Alfonso Tamez & MAY team
   - role: Backend & System Architecture
     name: Poppler
   - role: IT and Hardware Setup
     name: Poink
-  - role: Light Design
+  - role: Lighting Design
     name: NERD
   - role: Production and Logistics
     name: MAPA
 ---
 
-Interactive and multimedia space for the Victoria Pavilion, presented during the National Fair of San Marcos, one of the oldest and most prestigious cultural fairs in Mexico.
+An interactive multimedia space for the Victoria Pavilion at the National Fair of San Marcos, one of the oldest and most prestigious cultural fairs in Mexico.
 
-Multiple projections and audio channels were synchronised in a maze-like hall with several mirrors, creating an immersive and intense audiovisual spectacle for visitors. The experience also included a mobile phone app which visitors could use to show their own pictures on the projections.
+Multiple projections and audio channels were synchronised in a maze-like hall with several mirrors, creating an immersive and intense audiovisual spectacle. Visitors could also use a mobile app to show their own pictures on the projections.
 
-As a member of a team of interaction designers and creative developers at [Cocolab](http://cocolab.mx/), I worked in the concepting and led the development of the audiovisual system and of the interactive features of the experience.
+As part of a team of interaction designers and creative developers at [Cocolab](http://cocolab.mx/), I worked on the concept and led the development of the audiovisual system and of the interactive features.

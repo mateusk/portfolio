@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ProjectsCollectionItem } from '@nuxt/content'
+import type { ArtworksCollectionItem, ProjectsCollectionItem } from '@nuxt/content'
 
 const props = defineProps<{
-  project: ProjectsCollectionItem
+  project: ProjectsCollectionItem | ArtworksCollectionItem
   nextTitle?: string
   nextPath?: string
 }>()

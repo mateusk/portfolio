@@ -4,7 +4,7 @@ const { isOpen, toggle } = useNavOverlay();
 const motionPaused = useMotionPaused();
 const route = useRoute();
 // The pages with a moving background or silent videos.
-const hasMotion = computed(() => route.path === "/" || route.path.startsWith("/projects/"));
+const hasMotion = computed(() => /^\/($|projects\/|artworks\/)/.test(route.path));
 </script>
 
 <template>

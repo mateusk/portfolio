@@ -10,11 +10,18 @@ if (!artwork.value) {
   throw createError({ statusCode: 404, statusMessage: 'Artwork not found', fatal: true })
 }
 
+const { next } = await useNextInChain(`/artworks/${slug}`)
+
 useHead({ title: () => `${artwork.value?.title} · Mateus Knelsen` })
 </script>
 
 <template>
   <div>
-    <ArtworkShowcase v-if="artwork" :artwork="artwork" />
+    <ProjectCaseStudy
+      v-if="artwork"
+      :project="artwork"
+      :next-title="next?.title"
+      :next-path="next?.path"
+    />
   </div>
 </template>

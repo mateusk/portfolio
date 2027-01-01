@@ -1,10 +1,16 @@
 ---
 slug: gude
 title: "Gude"
+subtitle: Galeria Saracvra
 year: "2016"
+tags:
+  - Interactive Installation
+  - Projection
+  - Memory
 order: 3
 video: https://youtu.be/OAmxyh1z_pA
-images:
+heroImage: /images/artworks/gude/installation.jpg
+gallery:
   - image: /images/artworks/gude/pyramid.jpg
     alt: Glass pyramid showing the image of a house, with a projector above it
     width: 1343
@@ -19,6 +25,6 @@ images:
     height: 1600
 ---
 
-Interactive installation presented in the solo exhibition *Espectros*, in Galeria Saracvra, Rio de Janeiro, 2016.
+Interactive installation presented in the solo exhibition *Espectros* at Galeria Saracvra, Rio de Janeiro, in 2016.
 
-This piece addresses how memory objects — those who mediate our memories — can induce our senses, opening breaches within which we can see different realities through and by the fictional aspects of memory. Gude (a portuguese word for "marble") is a device that creates a small universe about the memories of my childhood house and about my father.
+The piece looks at how memory objects, those that mediate our memories, can stir our senses and open gaps through which we glimpse other realities, shaped by the fictional side of memory. *Gude*, a Portuguese word for the game of marbles, is a device that creates a small universe out of memories of my father and of my childhood home.

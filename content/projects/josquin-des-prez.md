@@ -20,13 +20,13 @@ gallery:
       zoom: 1.075
   - device: tablet
     image: /images/projects/josquin-des-prez/view-3-tablet.jpg
-    alt: iPad mockup of the Josquin des Prez experience
+    alt: The Josquin des Prez website on a tablet
   - device: phone
     image: /images/projects/josquin-des-prez/view-3-phone.jpg
-    alt: iPhone mockup of the Josquin des Prez experience
+    alt: The Josquin des Prez website on a phone
   - device: laptop
     image: /images/projects/josquin-des-prez/view-4.jpg
-    alt: Desktop screenshot of the podcasts section
+    alt: The podcasts section of the website on a laptop
   - image: /images/projects/josquin-des-prez/masses-on-laptop.webp
     alt: Hands on a laptop showing the website's page about the masses
     width: 1000
@@ -52,4 +52,6 @@ credits:
     name: Emma Boileau, Javier Soto Morras
 ---
 
-From July 13–16, 2022, the Pierre Boulez Saal Concert Hall in Berlin presented eight concerts, in which the Tallis Scholars Musical Ensemble and their founder and director Peter Phillips performed 18 surviving masses of Renaissance composer Josquin des Prez (c. 1450–1521) in the first-ever cyclical presentation of these works. To promote the concerts, Neeeu designed and I developed a digital universe where audiences can explore the works of Josquin like never before.
+From 13 to 16 July 2022, the Pierre Boulez Saal in Berlin presented eight concerts in which the Tallis Scholars and their founder and director, Peter Phillips, performed the 18 surviving masses of the Renaissance composer Josquin des Prez (c. 1450–1521). It was the first time these works had been presented as a cycle.
+
+To promote the concerts, NEEEU designed and I developed a digital universe where audiences can explore the works of Josquin like never before.

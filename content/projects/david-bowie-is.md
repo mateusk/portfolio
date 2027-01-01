@@ -44,12 +44,12 @@ credits:
     name: Maxi / Sennheiser
   - role: Scenography
     name: Caselúdico
-  - role: Curatorship
-    name: Victoria & Albert Museum
-  - role: Executive production
+  - role: Curation
+    name: Victoria and Albert Museum
+  - role: Executive Production
     name: Museum of Image and Sound of São Paulo
 ---
 
-Victoria & Albert's exhibit *David Bowie Is* came to São Paulo in 2014, at the [Museum of Image and Sound](https://mis-sp.org.br/). The exhibit gathered many Bowie's personal objects, and had many recordings of the artist's most memorable performances. The main hall had a massive 280º projection mapping video wall, with a multi-channel high quality audio system, to offer audience an immersive experience of a Bowie's concert in the 1970's.
+The Victoria and Albert Museum’s exhibition *David Bowie Is* came to the [Museum of Image and Sound](https://mis-sp.org.br/) in São Paulo in 2014. It gathered many of Bowie’s personal objects and recordings of his most memorable performances. In the main hall, a massive 280° projection-mapped video wall and a high-quality multi-channel audio system immersed the audience in a Bowie concert from the 1970s.
 
-Together with [Maxi](http://www.maxionline.com.br/en/) and [Fifty Nine Productions](https://59productions.co.uk/), I worked in the automation and audiovisual system design of the whole show.
+Together with [Maxi](http://www.maxionline.com.br/en/) and [Fifty Nine Productions](https://59productions.co.uk/), I worked on the automation and audiovisual system design of the whole show.

@@ -1,16 +1,26 @@
 ---
 slug: the-fugitives-dilemma
-title: "The fugitive's dilemma"
+title: The Fugitive’s Dilemma
+subtitle: Galeria Saracvra
 year: "2016"
+tags:
+  - Video Installation
+  - Custom Software
+  - Memory
 order: 5
 video: https://youtu.be/Q3gV7tOF9E8
-images:
+heroImage: /images/artworks/the-fugitives-dilemma/corridor.jpg
+gallery:
   - image: /images/artworks/the-fugitives-dilemma/corridor.jpg
     alt: Dim corridor crossed by blurred, shadow-like figures
     width: 1280
     height: 853
 ---
 
-Video installation presented in the solo exhibition *Espectros*, in Galeria Saracvra, Rio de Janeiro, 2016.
+Video installation presented in the solo exhibition *Espectros* at Galeria Saracvra, Rio de Janeiro, in 2016.
 
-This piece is a homage to the literary novel by Adolfo Bioy Casares, entitled *The Invention of Morel* (1934). The installation - which is part of my artistic research on memory mediation - proposes that media creates "islands" of memories in which the images are somewhere between record and fiction. In the work, the visitor is confronted with a projection that shows scenes of the village where I was raised, in southern Brazil, and the house where I lived as a child. The scenes depict typical places where the effects of time are very different from those perceptible in large cities, places that seem "frozen in time." On these almost static scenes, the visitor sometimes sees shadows or silhouettes of other people who passed through the installation space, at a very different speed from the elements in the background. The visitor is also recorded by a camera present in space, and becomes part of a database of a software that creates fictitious scenes based on the landscapes of my memory.
+The piece is a homage to *The Invention of Morel* (1940), a novel by Adolfo Bioy Casares. Part of my artistic research on the mediation of memory, it proposes that media create “islands” of memories, in which images lie somewhere between record and fiction.
+
+Visitors face a projection with scenes of the village in southern Brazil where I was raised, and of the house where I lived as a child. These are places where time passes very differently from how it does in large cities, places that seem “frozen in time”. Over these almost static scenes, visitors sometimes see the shadows or silhouettes of other people who passed through the installation, moving at a very different speed from the background.
+
+A camera in the space also records the visitors themselves. They become part of a database used by software that creates fictitious scenes set in the landscapes of my memory.

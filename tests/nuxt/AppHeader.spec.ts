@@ -40,6 +40,9 @@ describe('AppHeader', () => {
     expect(home.find('.app-header__motion').exists()).toBe(false)
     useNavOverlay().close()
 
+    const artwork = await mountSuspended(AppHeader, { route: '/artworks/medium' })
+    expect(artwork.find('.app-header__motion').exists()).toBe(true)
+
     const contact = await mountSuspended(AppHeader, { route: '/contact' })
     expect(contact.find('.app-header__motion').exists()).toBe(false)
   })

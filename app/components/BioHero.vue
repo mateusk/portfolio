@@ -7,15 +7,14 @@ const { data: page } = await useAsyncData("page-about", () =>
 const { data: portfolioImages } = await useAsyncData("portfolio-images", async () => {
   const [projects, artworks] = await Promise.all([
     queryCollection("projects").select("heroImage", "gallery").all(),
-    queryCollection("artworks").select("images").all(),
+    queryCollection("artworks").select("heroImage", "gallery").all(),
   ]);
   return [
     // Not tied to a project page yet.
     "/images/background/tablet.jpg",
     "/images/background/map.jpg",
-    ...projects.flatMap(({ heroImage, gallery }) => [heroImage, ...gallery.map(({ image }) => image)]),
-    ...artworks.flatMap(({ images }) => images.map(({ image }) => image)),
-  ];
+    ...[...projects, ...artworks].flatMap(({ heroImage, gallery }) => [heroImage, ...gallery.map(({ image }) => image)]),
+  ].filter(src => !!src) as string[];
 });
 
 // Blurred anyway, so a modest size is plenty.

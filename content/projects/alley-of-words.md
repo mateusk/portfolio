@@ -26,12 +26,10 @@ gallery:
 credits:
   - role: Creative Direction
     name: Russ Rive, Liana Brazil
-  - role: Head of Interaction Design & Dev.
+  - role: Head of Interaction Design & Development
     name: Carlos Oliveira
 ---
 
-The interactive installation *Alley of Words* (*Beco das Palavras* in Portuguese) was one of the main interactive installations of the [Portuguese Language Museum](http://museudalinguaportuguesa.org.br/en/)’s permanent exhibition. It was an etymology game: visitors could join pieces of words by waving their hands in the air, to form a specific word and watch an animation about its origin. There were more than 120 animations, and a sophisticated and intuitive interaction design. The installation room also included projections of generative animated words all around the game tables.
+*Alley of Words* (*Beco das Palavras* in Portuguese) was one of the main interactive installations in the permanent exhibition of the [Portuguese Language Museum](http://museudalinguaportuguesa.org.br/en/). It was an etymology game: by waving their hands in the air, visitors joined pieces of words to form a complete one, and then watched an animation about its origin. There were more than 120 animations. Generative animated words were also projected all around the game tables.
 
-As a creative developer, I worked on the generative visuals of the installation room, installed as a series of projection mappings and a multi-channel sound system.
-
-Developed with the [Superuber](http://superuber.com/) team.
+As a creative developer on the [Superuber](http://superuber.com/) team, I worked on the generative visuals of the room, which combined a series of projection mappings with a multi-channel sound system.
