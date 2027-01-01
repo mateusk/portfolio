@@ -17,26 +17,46 @@ gallery:
     alt: The installation in a dark room, with lit furniture and pictures on the wall
     width: 2400
     height: 1600
-  - image: /images/artworks/medium/basement-desk.jpg
-    alt: Old furniture, wires and a framed picture in the basement
-    width: 2400
-    height: 1348
-  - image: /images/artworks/medium/tape-recorder.jpg
-    alt: Open cassette tape recorder with exposed circuits
+  - image: /images/artworks/medium/portrait.jpg
+    alt: Old framed portrait hanging on a stone wall
     width: 1280
     height: 800
   - image: /images/artworks/medium/lamp.jpg
     alt: Lamp on a worn table next to a small circuit board
     width: 1280
     height: 800
+  - image: /images/artworks/medium/basement-desk.jpg
+    alt: Old furniture, wires and a framed picture in the basement
+    width: 2400
+    height: 1348
   - image: /images/artworks/medium/candles.jpg
     alt: Candles and pictures on the wall of the installation
     width: 1280
     height: 800
-  - image: /images/artworks/medium/portrait.jpg
-    alt: Old framed portrait hanging on a stone wall
+  - image: /images/artworks/medium/tape-recorder.jpg
+    alt: Open cassette tape recorder with exposed circuits
     width: 1280
     height: 800
+  - image: /images/artworks/medium/shoes-and-keys.webp
+    alt: Black high-heeled shoes on a rug, inside a ring of old keys
+    width: 1280
+    height: 800
+  - image: /images/artworks/medium/framed-virgin.webp
+    alt: Framed picture of the Virgin of Guadalupe with coloured lights around it
+    width: 853
+    height: 1280
+  - image: /images/artworks/medium/book.webp
+    alt: Open book with dried red petals and a postage stamp between its pages
+    width: 853
+    height: 1280
+  - image: /images/artworks/medium/candelabra.webp
+    alt: Candelabra in front of a wall with pinned letters, photos and a newspaper page
+    width: 1280
+    height: 800
+  - image: /images/artworks/medium/dog.webp
+    alt: The installation by daylight, with a black dog lying on the rug next to the shoes and keys
+    width: 1536
+    height: 2048
 credits:
   - role: Residency organization and curation
     name: Ollin Miranda, Carles Tardio Pi

@@ -15,6 +15,22 @@ gallery:
     alt: Dim corridor crossed by blurred, shadow-like figures
     width: 1280
     height: 853
+  - image: /images/artworks/the-fugitives-dilemma/visitor.webp
+    alt: Visitor beside the projection, in which they also appear, standing in a garden
+    width: 2400
+    height: 1600
+  - image: /images/artworks/the-fugitives-dilemma/green-house.webp
+    alt: Projection of a green wooden house with a translucent figure in front, beside a metal staircase
+    width: 2400
+    height: 1600
+  - image: /images/artworks/the-fugitives-dilemma/exhibition.webp
+    alt: The exhibition room from above, with the projection on one wall and the pyramid of Gude on its plinth
+    width: 2400
+    height: 1600
+  - image: /images/artworks/the-fugitives-dilemma/house-and-garden.webp
+    alt: Projection of a house and its garden with a blurred figure, behind the pyramid of Gude
+    width: 2400
+    height: 1600
 credits:
   - role: Presented at
     name: Galeria Saracura

@@ -9,16 +9,32 @@ tags:
   - Memory
 order: 4
 video: https://youtu.be/LtcsjJtjmwg
-heroImage: /images/artworks/chronoscope/viewer.jpg
+heroImage: /images/artworks/chronoscope/viewer.webp
 gallery:
-  - image: /images/artworks/chronoscope/monitors.jpg
-    alt: Two monitors on tripods facing each other in front of a stone wall
-    width: 1600
-    height: 2400
-  - image: /images/artworks/chronoscope/viewer.jpg
+  - image: /images/artworks/chronoscope/monitor-and-mirrors.webp
+    alt: Monitor showing a dirt road, next to two round mirrors with other landscapes
+    width: 2400
+    height: 1800
+  - image: /images/artworks/chronoscope/viewer.webp
     alt: Person looking into the mirrors between the two monitors
     width: 2400
     height: 1600
+  - image: /images/artworks/chronoscope/mirrors-between-monitors.webp
+    alt: Two round mirrors between the monitors, reflecting both videos
+    width: 2400
+    height: 1600
+  - image: /images/artworks/chronoscope/room.webp
+    alt: The installation seen from across the room, in front of a stone wall
+    width: 2400
+    height: 1600
+  - image: /images/artworks/chronoscope/mirrors.webp
+    alt: Close-up of the mirrors, each reflecting a different landscape
+    width: 2400
+    height: 2400
+  - image: /images/artworks/chronoscope/monitors.webp
+    alt: Two monitors on tripods facing each other in front of a stone wall
+    width: 1600
+    height: 2400
 credits:
   - role: Presented at
     name: Galeria Saracura
