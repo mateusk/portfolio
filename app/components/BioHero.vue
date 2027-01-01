@@ -7,15 +7,14 @@ const { data: page } = await useAsyncData("page-about", () =>
 const { data: portfolioImages } = await useAsyncData("portfolio-images", async () => {
   const [projects, artworks] = await Promise.all([
     queryCollection("projects").select("heroImage", "gallery").all(),
-    queryCollection("artworks").select("images").all(),
+    queryCollection("artworks").select("heroImage", "gallery").all(),
   ]);
   return [
     // Not tied to a project page yet.
     "/images/background/tablet.jpg",
     "/images/background/map.jpg",
-    ...projects.flatMap(({ heroImage, gallery }) => [heroImage, ...gallery.map(({ image }) => image)]),
-    ...artworks.flatMap(({ images }) => images.map(({ image }) => image)),
-  ];
+    ...[...projects, ...artworks].flatMap(({ heroImage, gallery }) => [heroImage, ...gallery.map(({ image }) => image)]),
+  ].filter(src => !!src) as string[];
 });
 
 // Blurred anyway, so a modest size is plenty.
@@ -24,7 +23,7 @@ const backgroundImages = computed(() =>
   (portfolioImages.value ?? []).map((src) => img(src, { width: 1280, quality: 75 })),
 );
 
-const { navigate } = await useScrollChainNavigation();
+const { next } = await useNextInChain("/");
 </script>
 
 <template>
@@ -44,36 +43,38 @@ const { navigate } = await useScrollChainNavigation();
       </div>
     </div>
 
-    <div class="footer">
-      <button
-        type="button"
-        class="label bio-hero__projects-label"
-        @click="navigate('down')"
-      >
-        Projects
-      </button>
-      <SocialLinks class="bio-hero__socials" />
-    </div>
+    <SocialLinks class="bio-hero__socials" />
+
+    <NextLink v-if="next" class="bio-hero__next" label="Projects" :path="next.path" />
   </section>
 </template>
 
 <style scoped>
 .bio-hero {
+  /* Shorter than on the project pages, to leave room for the text. */
+  --next-tail: 5rem;
   position: relative;
   min-height: var(--viewport-section);
-  display: flex;
-  align-items: center;
-  padding: var(--page-gutter);
-  padding-top: calc(var(--page-gutter) * 3);
+  display: grid;
+  padding: 0 var(--page-gutter);
 }
 
 .bio-hero__inner {
   position: relative;
   width: 100%;
   max-width: var(--content-max-width);
-  margin: 0 auto;
+  margin: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  grid-area: 1 / 1;
+  /* Clear of the header, and as much of the line below. */
+  padding-block: calc(var(--page-gutter) * 4);
+}
+
+.bio-hero__next {
+  grid-area: 1 / 1;
+  align-self: end;
 }
 
 .headline {
@@ -103,38 +104,32 @@ const { navigate } = await useScrollChainNavigation();
   margin: 0 0 1em;
 }
 
-.footer {
-  position: absolute;
-  bottom: var(--page-gutter);
-  left: var(--page-gutter);
-  right: var(--page-gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.content :deep(p:last-child) {
+  margin-bottom: 0;
 }
 
 .bio-hero__socials {
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: var(--page-gutter);
   color: var(--color-fg);
-}
-
-.bio-hero__projects-label {
-  background: none;
-  border: none;
-  color: inherit;
-  cursor: pointer;
-  padding: 0;
 }
 
 @media (max-width: 900px) {
   .bio-hero {
-    min-height: auto;
-    padding-top: calc(var(--page-gutter) * 3);
-    padding-bottom: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .bio-hero__next {
+    align-self: start;
   }
 
   .bio-hero__inner {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
+    padding-bottom: 0;
   }
 
   .headline h1 {
@@ -147,9 +142,9 @@ const { navigate } = await useScrollChainNavigation();
     max-width: none;
   }
 
-  .footer {
-    position: static;
-    margin-top: var(--space-lg);
+  .bio-hero__socials {
+    position: relative;
+    inset: auto;
   }
 }
 </style>

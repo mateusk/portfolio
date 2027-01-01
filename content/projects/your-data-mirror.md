@@ -36,6 +36,16 @@ gallery:
   - device: phone
     image: /images/projects/your-data-mirror/silhouettes.webp
     alt: Story scene with rows of silhouettes and the subtitle "You still believe in free will? In choice?"
+credits:
+  - role: Client
+    name: Interactive Media Foundation
+  - role: Developed at
+    name: NEEEU Spaces GmbH
+    link: https://neeeu.io
+  - role: Design
+    name: Javier Soto Morras
+  - role: Development
+    name: Miguel Alvarez Bordils, Martha Soto, Mateus Knelsen
 ---
 
 Disinformation, and the use of online data to influence our opinions, are among the most pressing issues of our time. *Your Data Mirror* invites teenagers to learn about them and take action.

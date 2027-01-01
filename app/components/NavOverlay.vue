@@ -25,21 +25,12 @@ function itemDelay(index: number) {
           </p>
           <NuxtLink
             key="about"
-            to="/about"
+            to="/"
             class="nav-overlay__link nav-overlay__link--large"
             :style="itemDelay(1)"
             @click="close"
           >
             About
-          </NuxtLink>
-          <NuxtLink
-            key="contact"
-            to="/contact"
-            class="nav-overlay__link nav-overlay__link--large"
-            :style="itemDelay(2)"
-            @click="close"
-          >
-            Contact
           </NuxtLink>
         </TransitionGroup>
 

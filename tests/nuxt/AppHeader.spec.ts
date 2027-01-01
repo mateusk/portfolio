@@ -29,7 +29,7 @@ describe('AppHeader', () => {
     expect(toggle.classes()).toContain('is-open')
   })
 
-  it('offers to pause motion only where something moves and the menu is closed', async () => {
+  it('offers to pause motion only while the menu is closed', async () => {
     const home = await mountSuspended(AppHeader, { route: '/' })
     const button = home.get('.app-header__motion')
     expect(button.attributes('aria-label')).toBe('Pause motion')
@@ -40,7 +40,7 @@ describe('AppHeader', () => {
     expect(home.find('.app-header__motion').exists()).toBe(false)
     useNavOverlay().close()
 
-    const contact = await mountSuspended(AppHeader, { route: '/contact' })
-    expect(contact.find('.app-header__motion').exists()).toBe(false)
+    const artwork = await mountSuspended(AppHeader, { route: '/artworks/medium' })
+    expect(artwork.find('.app-header__motion').exists()).toBe(true)
   })
 })

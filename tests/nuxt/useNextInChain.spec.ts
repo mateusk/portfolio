@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { useNextInChain } from '~/composables/useNextInChain'
 
-// Same fixed sequence shape as useChainSequence.spec.ts: Home -> Project A ->
-// Project B -> Artwork A -> Contact.
+// Same fixed sequence shape as useChainSequence.spec.ts: About -> Project A ->
+// Project B -> Artwork A -> About.
 mockNuxtImport('queryCollection', () => {
   return (name: 'projects' | 'artworks') => ({
     select: () => ({
@@ -26,9 +26,11 @@ describe('useNextInChain', () => {
     expect(next.value).toEqual({ path: '/projects/b', title: 'Project B' })
   })
 
-  it('resolves undefined for the last entry in the sequence', async () => {
-    const { next } = await useNextInChain('/contact')
-    expect(next.value).toBeUndefined()
+  it('goes from the last artwork to the home page, and from there to the first project', async () => {
+    const { next: afterLast } = await useNextInChain('/artworks/a')
+    expect(afterLast.value).toEqual({ path: '/', title: 'About' })
+    const { next: afterHome } = await useNextInChain('/')
+    expect(afterHome.value).toEqual({ path: '/projects/a', title: 'Project A' })
   })
 
   it('resolves undefined for a path that is not in the sequence at all', async () => {

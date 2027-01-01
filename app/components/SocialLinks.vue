@@ -1,19 +1,9 @@
-<script setup lang="ts">
-withDefaults(defineProps<{
-  githubUrl?: string
-  linkedinUrl?: string
-}>(), {
-  githubUrl: '#',
-  linkedinUrl: '#',
-})
-</script>
-
 <template>
   <div class="social-links">
-    <a :href="githubUrl" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+    <a href="https://github.com/mateusk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
       <IconsIconGithub />
     </a>
-    <a :href="linkedinUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+    <a href="https://linkedin.com/in/mateus-knelsen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <IconsIconLinkedin />
     </a>
   </div>

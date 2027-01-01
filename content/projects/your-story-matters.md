@@ -42,6 +42,14 @@ gallery:
     alt: Tablet with a colourful list of stories and their objects
     width: 1023
     height: 852
+credits:
+  - role: Client
+    name: LWL-Museum für Archäologie und Kultur
+  - role: Developed at
+    name: NEEEU Spaces GmbH
+    link: https://neeeu.io
+  - role: Design
+    name: Emma Boileau
 ---
 
 *Your Story Matters* is an app that lets people tell the stories of their migration backgrounds. It was developed in collaboration with a citizens’ council and [NEEEU Spaces GmbH](https://neeeu.io).

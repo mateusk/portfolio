@@ -1,41 +1,74 @@
 ---
 slug: medium
 title: "Medium"
+subtitle: Espectro Electromagnético
 year: "2017"
+tags:
+  - Sound Installation
+  - Hacked Electronics
+  - Found Objects
+  - Art Residency
 order: 2
 video: https://youtu.be/RdJprRladDI
-images:
+secondVideo: https://youtu.be/0Hc7zFyUvXA
+heroImage: /images/artworks/medium/installation.jpg
+gallery:
   - image: /images/artworks/medium/installation.jpg
     alt: The installation in a dark room, with lit furniture and pictures on the wall
     width: 2400
     height: 1600
-  - image: /images/artworks/medium/basement-desk.jpg
-    alt: Old furniture, wires and a framed picture in the basement
-    width: 2400
-    height: 1348
-  - image: /images/artworks/medium/tape-recorder.jpg
-    alt: Open cassette tape recorder with exposed circuits
+  - image: /images/artworks/medium/portrait.jpg
+    alt: Old framed portrait hanging on a stone wall
     width: 1280
     height: 800
   - image: /images/artworks/medium/lamp.jpg
     alt: Lamp on a worn table next to a small circuit board
     width: 1280
     height: 800
+  - image: /images/artworks/medium/basement-desk.jpg
+    alt: Old furniture, wires and a framed picture in the basement
+    width: 2400
+    height: 1348
   - image: /images/artworks/medium/candles.jpg
     alt: Candles and pictures on the wall of the installation
     width: 1280
     height: 800
-  - image: /images/artworks/medium/portrait.jpg
-    alt: Old framed portrait hanging on a stone wall
+  - image: /images/artworks/medium/tape-recorder.jpg
+    alt: Open cassette tape recorder with exposed circuits
     width: 1280
     height: 800
+  - image: /images/artworks/medium/shoes-and-keys.webp
+    alt: Black high-heeled shoes on a rug, inside a ring of old keys
+    width: 1280
+    height: 800
+  - image: /images/artworks/medium/framed-virgin.webp
+    alt: Framed picture of the Virgin of Guadalupe with coloured lights around it
+    width: 853
+    height: 1280
+  - image: /images/artworks/medium/book.webp
+    alt: Open book with dried red petals and a postage stamp between its pages
+    width: 853
+    height: 1280
+  - image: /images/artworks/medium/candelabra.webp
+    alt: Candelabra in front of a wall with pinned letters, photos and a newspaper page
+    width: 1280
+    height: 800
+  - image: /images/artworks/medium/dog.webp
+    alt: The installation by daylight, with a black dog lying on the rug next to the shoes and keys
+    width: 1536
+    height: 2048
+credits:
+  - role: Residency organization and curation
+    name: Ollin Miranda, Carles Tardio Pi
+  - role: Special thanks to
+    name: Lauren Klein, Juan Eduardo Flores, Carlos Gil
 ---
 
-Sound installation developed during the *Espectro del Espectro* art residency in Espectro Electromagnético, Mexico City, 2017.
+Sound installation developed during the *Espectro del Espectro* art residency at Espectro Electromagnético, Mexico City, in 2017.
 
-The residency took place in a former Christian foster home for women. Many of them came from other cities and pueblos running away from troubled family, social and economic backgrounds, in a search for a better life in the big city. The house had a basement full of abandoned personal objects and furniture from the people who lived there prior to the house shut down in the 1990's.
+The residency took place in a former Christian foster home for women. Many of them had come from other cities and *pueblos*, leaving troubled family, social and economic circumstances behind in search of a better life in the big city. The basement was full of furniture and personal objects abandoned by the people who lived there before the house closed in the 1990s.
 
-The piece consists of a hacked cassette tape recorder controlled by a microcomputer and electromagnetic sensors placed in the house basement. The erasing heads of the tape deck were hacked to cause variation of the magnetic field applied to the tapes. The result is that while recording, the deck would not completely erase previous tracks, which created a composition of layered sounds in different qualities and textures. The recordings from the basement sounds were amplified in the installation space. Recordings were triggered by changes in the electromagnetic field (it is said that 'ghost' activity causes such disturbances). Installation included personal objects and furniture found in the house.
+The piece consists of a hacked cassette recorder, controlled by a microcomputer and by electromagnetic sensors placed in the basement. Changes in the electromagnetic field, which are said to be caused by “ghost” activity, triggered recordings of the sounds in the basement. The erase heads were modified to vary the magnetic field applied to the tapes, so the recorder never completely erased the previous tracks. The result is a composition of layered sounds with different qualities and textures, amplified in the installation space among furniture and personal objects found in the house.
 
 > me·di·um | ˈmēdēǝm | noun
 >

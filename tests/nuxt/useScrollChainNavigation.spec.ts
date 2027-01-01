@@ -21,7 +21,7 @@ const navigateToMock = vi.hoisted(() =>
   }),
 )
 
-// Fixed 4-entry sequence: Home -> Project A -> Project B -> Contact.
+// Fixed 4-entry sequence: About -> Project A -> Project B -> About.
 // (One fake project, empty artworks, so useChainSequence's real assembly
 // logic produces exactly this shape from the mocked query.)
 mockNuxtImport('queryCollection', () => {
@@ -76,11 +76,11 @@ describe('useScrollChainNavigation', () => {
     expect(navigateToMock).not.toHaveBeenCalled()
   })
 
-  it('does not navigate past the last entry (down from contact)', async () => {
-    mockRoute.path = '/contact'
+  it('goes back to the home page after the last project', async () => {
+    mockRoute.path = '/projects/b'
     const { navigate } = await useScrollChainNavigation()
     await navigate('down')
-    expect(navigateToMock).not.toHaveBeenCalled()
+    expect(navigateToMock).toHaveBeenCalledExactlyOnceWith('/')
   })
 
   it('navigates to the next entry and records the direction', async () => {
@@ -112,17 +112,17 @@ describe('useScrollChainNavigation', () => {
     const { navigate } = await useScrollChainNavigation()
     await navigate('down') // -> /projects/b, locks for 700ms
     vi.advanceTimersByTime(700)
-    await navigate('down') // currentPath is now /projects/b -> should proceed to /contact
+    await navigate('down') // currentPath is now /projects/b -> should proceed to /
     expect(navigateToMock).toHaveBeenCalledTimes(2)
-    expect(navigateToMock).toHaveBeenLastCalledWith('/contact')
+    expect(navigateToMock).toHaveBeenLastCalledWith('/')
   })
 
   it('knows whether there is a page to go to', async () => {
     const { canNavigate } = await useScrollChainNavigation()
     expect([canNavigate('up'), canNavigate('down')]).toEqual([false, true])
-    mockRoute.path = '/contact'
-    expect([canNavigate('up'), canNavigate('down')]).toEqual([true, false])
-    mockRoute.path = '/about'
+    mockRoute.path = '/projects/b'
+    expect([canNavigate('up'), canNavigate('down')]).toEqual([true, true])
+    mockRoute.path = '/not-in-the-chain'
     expect([canNavigate('up'), canNavigate('down')]).toEqual([false, false])
   })
 

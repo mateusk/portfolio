@@ -45,18 +45,18 @@ credits:
     name: Josue Ibañez & Hotpixel team
   - role: Architectural Design
     name: Felipe Linares & Pipeline team
-  - role: Motion design
+  - role: Motion Design
     name: Alfonso Tamez & MAY team
   - role: Backend & System Architecture
     name: Poppler
   - role: IT and Hardware Setup
     name: Poink
-  - role: Light Design
+  - role: Lighting Design
     name: NERD
   - role: Production and Logistics
     name: MAPA
 ---
 
-[Inspark](https://inspark.com.mx/) is a digital amusement park in Mexico City, where technology is used as a means to create fun and innovative experiences for all people.
+[Inspark](https://inspark.com.mx/) is a digital amusement park in Mexico City that uses technology to create fun and innovative experiences for everyone.
 
-As a member of a team of interaction designers and creative developers at [Cocolab](http://cocolab.mx/), I worked in the concepts and in the development of interactive, multimedia experiences for several rooms of the park, including the main hall, where the main show takes place. The show is composed of several interactive games that use projections, multi-channel sound system, moving lights, lasers, and different kinds of sensors applied to objects and to the space.
+As part of a team of interaction designers and creative developers at [Cocolab](http://cocolab.mx/), I worked on the concept and development of interactive multimedia experiences for several rooms of the park, including the main hall, where the main show takes place. The show is made up of several interactive games that use projections, multi-channel sound, moving lights, lasers, and different kinds of sensors in objects and around the space.

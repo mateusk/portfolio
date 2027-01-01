@@ -7,9 +7,9 @@ const CHAIN = [
   '/projects/your-story-matters',
   '/projects/your-data-mirror',
   '/projects/inspark',
-  '/projects/victoria-pavillion',
+  '/projects/victoria-pavilion',
   '/projects/game-of-civilisations',
-  '/projects/beco-das-palavras',
+  '/projects/alley-of-words',
   '/projects/david-bowie-is',
   '/artworks/small-fragments-of-a-suspension-machine',
   '/artworks/medium',
@@ -17,10 +17,10 @@ const CHAIN = [
   '/artworks/chronoscope',
   '/artworks/the-fugitives-dilemma',
   '/artworks/monomyth',
-  '/contact',
+  '/',
 ]
 
-test('scroll-chain traverses index -> all projects -> all artworks -> contact', async ({ page, goto }) => {
+test('scroll-chain traverses index -> all projects -> all artworks -> index', async ({ page, goto }) => {
   test.setTimeout(60_000)
   await goto('/', { waitUntil: 'hydration' })
 
@@ -34,5 +34,5 @@ test('scroll-chain traverses index -> all projects -> all artworks -> contact', 
     await page.waitForTimeout(1000)
   }
 
-  await expect(page).toHaveURL(/\/contact$/)
+  await expect(page).toHaveURL(/:\d+\/$/)
 })

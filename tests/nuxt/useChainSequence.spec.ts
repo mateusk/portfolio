@@ -26,11 +26,11 @@ mockNuxtImport('queryCollection', () => {
 })
 
 describe('useChainSequence', () => {
-  it('starts with home and ends with contact', async () => {
+  it('starts and ends with the home page, called About', async () => {
     const { data: sequence } = await useChainSequence()
 
-    expect(sequence.value?.at(0)).toEqual({ path: '/', title: 'Home' })
-    expect(sequence.value?.at(-1)).toEqual({ path: '/contact', title: 'Contact' })
+    expect(sequence.value?.at(0)).toEqual({ path: '/', title: 'About' })
+    expect(sequence.value?.at(-1)).toEqual({ path: '/', title: 'About' })
   })
 
   it('maps projects to /projects/:slug in the order the query returned them', async () => {
@@ -51,7 +51,7 @@ describe('useChainSequence', () => {
     ])
   })
 
-  it('produces exactly: home, 2 projects, 2 artworks, contact', async () => {
+  it('produces exactly: about, 2 projects, 2 artworks, about', async () => {
     const { data: sequence } = await useChainSequence()
 
     expect(sequence.value).toHaveLength(6)

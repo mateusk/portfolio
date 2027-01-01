@@ -26,8 +26,10 @@ gallery:
 credits:
   - role: Creative Direction
     name: Russ Rive, Liana Brazil
-  - role: Head of Interaction Design & Dev.
+  - role: Head of Interaction Design & Development
     name: Carlos Oliveira
 ---
 
-Among the installations developed by [Superuber](https://superuber.com/) for the [Museum of Tomorrow](https://museudoamanha.org.br/en) in Rio de Janeiro is the Game of Civilisations, a project I was involved with while working in the studio as a creative developer and interaction designer. In this game, visitors are invited to play together to manage the resources of planet Earth over 50 years. The game concept is aligned with one of the main messages of the museum: we’re all in this together, and we have the power to create the future we desire.
+*Game of Civilisations* is one of the installations developed by [Superuber](https://superuber.com/) for the [Museum of Tomorrow](https://museudoamanha.org.br/en) in Rio de Janeiro. I worked on it as a creative developer and interaction designer at the studio.
+
+Visitors play together to manage the resources of planet Earth over 50 years. The game reflects one of the main messages of the museum: we’re all in this together, and we have the power to create the future we desire.

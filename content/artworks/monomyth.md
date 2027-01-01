@@ -1,10 +1,17 @@
 ---
 slug: monomyth
 title: "Monomyth"
+subtitle: FILE Festival
 year: "2015"
+tags:
+  - Performance
+  - Wearable Technology
+  - Face Detection
+  - Projection
 order: 6
 video: https://youtu.be/OOtO0bFFpS4
-images:
+heroImage: /images/artworks/monomyth/crowd.jpg
+gallery:
   - image: /images/artworks/monomyth/facade.jpg
     alt: Performer in a bowler hat, with a face shown on the building facade behind
     width: 800
@@ -25,10 +32,15 @@ images:
     alt: Performer facing a crowd at night
     width: 1200
     height: 800
+credits:
+  - role: Creation
+    name: Paloma Oliveira, Mateus Knelsen
+  - role: Performance
+    name: Paloma Oliveira
 ---
 
-*Monomyth* was presented at the 2nd [SPUrban Digital Festival](http://spurban.com.br/) (São Paulo) in 2013 and at [FILE](https://file.org.br/) (International Electronic Language Festival - São Paulo) in 2015. The piece was created by [Paloma Oliveira](http://discombobulate.me/) and Mateus Knelsen.
+*Monomyth* was created by [Paloma Oliveira](http://discombobulate.me/) and me. It was presented in São Paulo at the 2nd [SPUrban Digital Festival](http://spurban.com.br/) in 2013 and at [FILE](https://file.org.br/), the Electronic Language International Festival, in 2015.
 
-A performer (Paloma) walks through the crowd, and carries with her a special suit that allows her face turn into those of the people who cross her path.
+A performer (Paloma) walks through the crowd in a special suit that lets her face turn into those of the people who cross her path.
 
-The suit contains a camera, a projector and a microcomputer, running a software specially developed for the performance. The software recognises faces being captured by the camera and stores video frames in a memory. This database of face images is projected on the performer's face. For the FILE and SPUrban festivals, the face images were also displayed on the monumental LED facade of the SESI building, in the Paulista Avenue.
+The suit contains a camera, a projector and a microcomputer running software developed for the performance. The software detects the faces captured by the camera and stores them as video frames, which are then projected onto the performer’s face. At both festivals, the faces were also displayed on the monumental LED facade of the SESI building on Paulista Avenue.
