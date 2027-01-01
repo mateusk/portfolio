@@ -3,6 +3,7 @@ slug: gude
 title: "Gude"
 year: "2016"
 order: 3
+video: https://youtu.be/OAmxyh1z_pA
 images:
   - image: /images/artworks/gude/pyramid.jpg
     alt: Glass pyramid showing the image of a house, with a projector above it

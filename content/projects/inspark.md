@@ -2,6 +2,11 @@
 slug: inspark
 title: "Inspark"
 year: "2018"
+tags:
+  - TouchDesigner
+  - Interactive Installation
+  - Audiovisual Experience
+  - Projections
 order: 4
 heroImage: /images/projects/inspark/main-hall.jpg
 gallery:

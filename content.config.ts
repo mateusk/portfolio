@@ -31,9 +31,21 @@ export default defineContentConfig({
         liveUrl: z.string().optional(),
         order: z.number(),
         heroImage: z.string(),
+        // YouTube or Vimeo links, or paths of video files.
+        // These two play silently in a loop. heroVideo covers heroImage.
+        heroVideo: z.string().optional(),
+        loopVideo: z.string().optional(),
+        // This one has controls.
+        video: z.string().optional(),
         // Images with a device are shown in its frame, the others float.
         gallery: z.array(image.extend({
-          device: z.enum(['desktop', 'tablet', 'phone']).optional(),
+          device: z.enum(['desktop', 'laptop', 'tablet', 'phone']).optional(),
+          // Plays on the device's screen, over the image. See VideoPlayer.vue.
+          video: z.object({
+            src: z.string(),
+            aspectRatio: z.number().optional(),
+            zoom: z.number().optional(),
+          }).optional(),
         })),
         credits: z.array(z.object({
           role: z.string(),
@@ -51,6 +63,8 @@ export default defineContentConfig({
         medium: z.string().optional(),
         year: z.string().optional(),
         order: z.number(),
+        // YouTube or Vimeo link, or path of a video file.
+        video: z.string().optional(),
         images: z.array(image),
       }),
     }),

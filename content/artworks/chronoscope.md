@@ -3,6 +3,7 @@ slug: chronoscope
 title: "Chronoscope"
 year: "2017"
 order: 4
+video: https://youtu.be/LtcsjJtjmwg
 images:
   - image: /images/artworks/chronoscope/monitors.jpg
     alt: Two monitors on tripods facing each other in front of a stone wall

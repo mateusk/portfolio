@@ -3,6 +3,7 @@ slug: the-fugitives-dilemma
 title: "The fugitive's dillemma"
 year: "2016"
 order: 5
+video: https://youtu.be/Q3gV7tOF9E8
 images:
   - image: /images/artworks/the-fugitives-dilemma/corridor.jpg
     alt: Dim corridor crossed by blurred, shadow-like figures

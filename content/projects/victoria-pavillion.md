@@ -2,6 +2,11 @@
 slug: victoria-pavillion
 title: "Victoria Pavillion"
 year: "2018"
+tags:
+  - Interactive Installation
+  - Audiovisual Experience
+  - Projections
+  - Mobile App
 order: 5
 heroImage: /images/projects/victoria-pavillion/striped-screens.jpg
 gallery:

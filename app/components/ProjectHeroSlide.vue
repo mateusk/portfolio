@@ -1,28 +1,15 @@
 <script setup lang="ts">
 defineProps<{
-  heroImage: string
   heading: string
   subtitle?: string
   year?: string
   tags?: string[]
   liveUrl?: string
 }>()
-
-const imageFailed = ref(false)
 </script>
 
 <template>
   <section class="project-hero-slide">
-    <div class="project-hero-slide__media">
-      <NuxtImg
-        v-if="!imageFailed"
-        :src="heroImage"
-        alt=""
-        @error="imageFailed = true"
-      />
-    </div>
-    <div class="project-hero-slide__vignette" />
-
     <div class="project-hero-slide__content">
       <div>
         <h2 class="project-hero-slide__heading">{{ heading }}</h2>
@@ -54,27 +41,6 @@ const imageFailed = ref(false)
   align-items: flex-end;
   padding: var(--page-gutter);
   padding-bottom: var(--space-xl);
-  overflow: hidden;
-}
-
-.project-hero-slide__media,
-.project-hero-slide__vignette {
-  position: absolute;
-  inset: 0;
-}
-
-.project-hero-slide__media {
-  background: var(--color-bg-elevated);
-}
-
-.project-hero-slide__media :deep(img) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.project-hero-slide__vignette {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 100%);
 }
 
 .project-hero-slide__content {
@@ -99,7 +65,9 @@ const imageFailed = ref(false)
 
 .project-hero-slide__meta {
   color: var(--color-fg-muted);
-  margin: var(--space-sm) 0 0;
+  margin: var(--space-xs) 0 0;
+  font-weight: 300;
+  letter-spacing: 0.02em;
 }
 
 .project-hero-slide__details {

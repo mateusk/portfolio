@@ -2,8 +2,14 @@
 slug: david-bowie-is
 title: "David Bowie Is"
 year: "2014"
+tags:
+  - Exhibition
+  - Audiovisual System Design
+  - Projection Mapping
+  - Automation
 order: 8
 heroImage: /images/projects/david-bowie-is/main-hall.jpg
+video: https://youtu.be/p1kyoaNnjZI
 gallery:
   - image: /images/projects/david-bowie-is/main-hall.jpg
     alt: Main hall with a curved video wall above costumes on mannequins

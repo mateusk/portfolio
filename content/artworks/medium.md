@@ -3,6 +3,7 @@ slug: medium
 title: "Medium"
 year: "2017"
 order: 2
+video: https://youtu.be/RdJprRladDI
 images:
   - image: /images/artworks/medium/installation.jpg
     alt: The installation in a dark room, with lit furniture and pictures on the wall

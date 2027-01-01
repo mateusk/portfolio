@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: "EB Garamond", provider: "google" },
-      { name: "Hanken Grotesk", provider: "google" },
+      { name: "Hanken Grotesk", provider: "google", weights: ["300 700"] },
     ],
   },
   devtools: { enabled: true },

@@ -3,6 +3,11 @@ slug: game-of-civilisations
 title: "Game of Civilisations"
 subtitle: Museum of Tomorrow
 year: "2015"
+tags:
+  - Interactive Installation
+  - Multiplayer Game
+  - Touch Screens
+  - Museum
 order: 6
 heroImage: /images/projects/game-of-civilisations/installation.jpg
 gallery:

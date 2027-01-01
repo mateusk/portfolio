@@ -23,6 +23,12 @@ defineProps<{
       </dl>
     </div>
 
+    <VideoPlayer
+      v-if="artwork.video"
+      :src="artwork.video"
+      :title="`Video of ${artwork.title}`"
+    />
+
     <FloatingGallery
       v-if="artwork.images.length"
       :images="artwork.images"

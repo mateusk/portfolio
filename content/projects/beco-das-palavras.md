@@ -3,6 +3,11 @@ slug: beco-das-palavras
 title: "Beco das Palavras"
 subtitle: Portuguese Language Museum
 year: "2015"
+tags:
+  - Interactive Installation
+  - Generative Visuals
+  - Projection Mapping
+  - Gesture Interaction
 order: 7
 heroImage: /images/projects/beco-das-palavras/game-table.jpg
 gallery:

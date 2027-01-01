@@ -3,6 +3,7 @@ slug: monomyth
 title: "Monomyth"
 year: "2015"
 order: 6
+video: https://youtu.be/OOtO0bFFpS4
 images:
   - image: /images/artworks/monomyth/facade.jpg
     alt: Performer in a bowler hat, with a face shown on the building facade behind
