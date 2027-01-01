@@ -1,7 +1,7 @@
 ---
 slug: the-fugitives-dilemma
 title: The Fugitive’s Dilemma
-subtitle: Galeria Saracvra
+subtitle: Galeria Saracura
 year: "2016"
 tags:
   - Video Installation
@@ -15,9 +15,17 @@ gallery:
     alt: Dim corridor crossed by blurred, shadow-like figures
     width: 1280
     height: 853
+credits:
+  - role: Presented at
+    name: Galeria Saracura
+    link: https://www.arteinformado.com/guia/o/saracura-125486
+  - role: Mentoring
+    name: Doris Kosminsky, Guto Nóbrega, Malu Fragoso
+  - role: Special thanks to
+    name: Marcus Bastos, Paula Borghi, Paloma Oliveira
 ---
 
-Video installation presented in the solo exhibition *Espectros* at Galeria Saracvra, Rio de Janeiro, in 2016.
+Video installation presented in the solo exhibition *Espectros* at Galeria Saracura, Rio de Janeiro, in 2016.
 
 The piece is a homage to *The Invention of Morel* (1940), a novel by Adolfo Bioy Casares. Part of my artistic research on the mediation of memory, it proposes that media create “islands” of memories, in which images lie somewhere between record and fiction.
 

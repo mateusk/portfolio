@@ -1,7 +1,7 @@
 ---
 slug: gude
 title: "Gude"
-subtitle: Galeria Saracvra
+subtitle: Galeria Saracura
 year: "2016"
 tags:
   - Interactive Installation
@@ -23,8 +23,16 @@ gallery:
     alt: The installation in a dim room, with a visitor watching
     width: 2400
     height: 1600
+credits:
+  - role: Presented at
+    name: Galeria Saracura
+    link: https://www.arteinformado.com/guia/o/saracura-125486
+  - role: Mentoring
+    name: Doris Kosminsky, Guto Nóbrega, Malu Fragoso
+  - role: Special thanks to
+    name: Marcus Bastos, Paula Borghi, Paloma Oliveira
 ---
 
-Interactive installation presented in the solo exhibition *Espectros* at Galeria Saracvra, Rio de Janeiro, in 2016.
+Interactive installation presented in the solo exhibition *Espectros* at Galeria Saracura, Rio de Janeiro, in 2016.
 
 The piece looks at how memory objects, those that mediate our memories, can stir our senses and open gaps through which we glimpse other realities, shaped by the fictional side of memory. *Gude*, a Portuguese word for the game of marbles, is a device that creates a small universe out of memories of my father and of my childhood home.

@@ -1,7 +1,7 @@
 ---
 slug: chronoscope
 title: "Chronoscope"
-subtitle: Galeria Saracvra
+subtitle: Galeria Saracura
 year: "2016"
 tags:
   - Video Installation
@@ -19,9 +19,17 @@ gallery:
     alt: Person looking into the mirrors between the two monitors
     width: 2400
     height: 1600
+credits:
+  - role: Presented at
+    name: Galeria Saracura
+    link: https://www.arteinformado.com/guia/o/saracura-125486
+  - role: Mentoring
+    name: Doris Kosminsky, Guto Nóbrega, Malu Fragoso
+  - role: Special thanks to
+    name: Marcus Bastos, Paula Borghi, Paloma Oliveira
 ---
 
-Installation presented in the solo exhibition *Espectros* at Galeria Saracvra, Rio de Janeiro, in 2016.
+Installation presented in the solo exhibition *Espectros* at Galeria Saracura, Rio de Janeiro, in 2016.
 
 The piece subverts the stereoscope, a binocular device from the nineteenth century that shows each eye the same image from a slightly different perspective. Here, our perception creates a visual continuum where in reality there is a gap.
 

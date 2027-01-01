@@ -36,6 +36,11 @@ gallery:
     alt: Old framed portrait hanging on a stone wall
     width: 1280
     height: 800
+credits:
+  - role: Residency organization and curation
+    name: Ollin Miranda, Carles Tardio Pi
+  - role: Special thanks to
+    name: Lauren Klein, Juan Eduardo Flores, Carlos Gil
 ---
 
 Sound installation developed during the *Espectro del Espectro* art residency at Espectro Electromagnético, Mexico City, in 2017.
