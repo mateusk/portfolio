@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const nuxtApp = useNuxtApp();
 const direction = useScrollDirection();
-const { navigate } = await useScrollChainNavigation();
+const { navigate, canNavigate } = await useScrollChainNavigation();
 
 function isAtBottom() {
   return (
@@ -19,7 +19,7 @@ function isAtTop() {
 // feels accidental (e.g. the last tick of a normal scroll that happened to
 // land you at the bottom). Instead, require some continued scroll intent
 // *past* the boundary before treating it as "the user wants to move on."
-const BOUNDARY_TRIGGER_PX = 400;
+const BOUNDARY_TRIGGER_PX = 250;
 const BOUNDARY_IDLE_RESET_MS = 600;
 
 let boundaryAccum = 0;
@@ -31,7 +31,56 @@ function resetBoundaryAccum() {
   boundaryDir = null;
 }
 
+// A wheel gesture that changes the page ends there: it can't scroll the page
+// it lands on, or carry through short pages and skip them. A Magic Mouse or
+// trackpad keeps firing wheel events for a second or more after the finger
+// lifts (macOS momentum). preventDefault() can't stop those: Chromium makes
+// the rest of a scroll gesture uncancelable once its first event went through.
+// So the page is made unscrollable instead, until the wheel goes quiet or a
+// new flick starts. Momentum steps are about 16ms apart.
+const MOMENTUM_END_MS = 200;
+const flick = createFlickDetector();
+let wheelLocked = false;
+let unlockTimer: ReturnType<typeof setTimeout> | undefined;
+
+function lockWheel(delta: number) {
+  wheelLocked = true;
+  flick.follow(delta);
+  document.documentElement.style.overflowY = "hidden";
+  unlockWhenQuiet();
+}
+
+function unlockWhenQuiet() {
+  clearTimeout(unlockTimer);
+  unlockTimer = setTimeout(() => {
+    // `direction` is set for as long as the pages are sliding.
+    if (direction.value) unlockWhenQuiet();
+    else unlockWheel();
+  }, MOMENTUM_END_MS);
+}
+
+function unlockWheel() {
+  clearTimeout(unlockTimer);
+  wheelLocked = false;
+  document.documentElement.style.overflowY = "";
+  resetBoundaryAccum();
+}
+
+function changePage(dir: "down" | "up", delta: number) {
+  if (!canNavigate(dir)) return resetBoundaryAccum();
+  lockWheel(delta);
+  nuxtApp.runWithContext(() => navigate(dir));
+}
+
 function onWheel(event: WheelEvent) {
+  if (wheelLocked) {
+    if (direction.value) flick.follow(event.deltaY);
+    else if (flick.isNewFlick(event.deltaY)) unlockWheel();
+    if (wheelLocked) {
+      unlockWhenQuiet();
+      return;
+    }
+  }
   const now = Date.now();
   if (now - lastWheelTime > BOUNDARY_IDLE_RESET_MS) {
     resetBoundaryAccum();
@@ -43,16 +92,14 @@ function onWheel(event: WheelEvent) {
     boundaryDir = "down";
     boundaryAccum += event.deltaY;
     if (boundaryAccum >= BOUNDARY_TRIGGER_PX) {
-      resetBoundaryAccum();
-      nuxtApp.runWithContext(() => navigate("down"));
+      changePage("down", event.deltaY);
     }
   } else if (event.deltaY < 0 && isAtTop()) {
     if (boundaryDir !== "up") resetBoundaryAccum();
     boundaryDir = "up";
     boundaryAccum += -event.deltaY;
     if (boundaryAccum >= BOUNDARY_TRIGGER_PX) {
-      resetBoundaryAccum();
-      nuxtApp.runWithContext(() => navigate("up"));
+      changePage("up", event.deltaY);
     }
   } else {
     resetBoundaryAccum();
@@ -84,10 +131,13 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  unlockWheel();
   window.removeEventListener("wheel", onWheel);
   window.removeEventListener("touchstart", onTouchStart);
   window.removeEventListener("touchend", onTouchEnd);
 });
+
+let frozenScroll = 0;
 
 const pageTransition = computed(() => ({
   name:
@@ -96,15 +146,21 @@ const pageTransition = computed(() => ({
       : direction.value === "up"
         ? "scroll-prev"
         : "fade",
-  // Capture the scroll position while it's still readable — the leave-active
-  // class (applied right after this) takes the element out of normal document
-  // flow, which would otherwise reset it to its own top. See the
-  // --frozen-scroll usage in tokens.css.
-  onBeforeLeave(el: Element) {
-    (el as HTMLElement).style.setProperty(
-      "--frozen-scroll",
-      `${window.scrollY}px`,
-    );
+  // The leave-active class pins the leaving page to the viewport
+  // (position: fixed; overflow: hidden), which resets the window scroll to 0.
+  // Read the scroll position before that happens, then scroll the page box
+  // itself to the same offset, so the slide-out starts from exactly what the
+  // user was looking at and moves one viewport, in step with the entering page.
+  onBeforeLeave() {
+    frozenScroll = window.scrollY;
+  },
+  onLeave(el: Element) {
+    el.scrollTop = frozenScroll;
+    // Scrolling the box also moves the fixed project background inside it;
+    // ProjectBackground uses this to stay in place.
+    if (direction.value) {
+      (el as HTMLElement).style.setProperty("--leave-scroll", `${el.scrollTop}px`);
+    }
   },
   // window.scrollTo can't be "pre-set invisibly" while the entering page is
   // still position:fixed — the document has nothing to scroll to at that
@@ -116,11 +172,14 @@ const pageTransition = computed(() => ({
     resetBoundaryAccum();
     const dir = direction.value;
     direction.value = null;
-    if (dir !== "up") return;
-    const htmlEl = el as HTMLElement;
     // Give layout a tick to settle back into normal flow before measuring.
     await nextTick();
-    window.scrollTo(0, Math.max(0, htmlEl.scrollHeight - window.innerHeight));
+    // Going down, or through a link, always land on the page's top: anything left over in the
+    // window scroll would otherwise show the new page partly scrolled.
+    window.scrollTo(
+      0,
+      dir === "up" ? Math.max(0, el.scrollHeight - window.innerHeight) : 0,
+    );
   },
 }));
 </script>
@@ -129,6 +188,8 @@ const pageTransition = computed(() => ({
   <div>
     <AppHeader />
     <NavOverlay />
-    <NuxtPage :transition="pageTransition" />
+    <main>
+      <NuxtPage :transition="pageTransition" />
+    </main>
   </div>
 </template>

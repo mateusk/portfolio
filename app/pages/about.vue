@@ -6,6 +6,8 @@ const { data: page } = await useAsyncData('page-about-full', () =>
 if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
+
+useHead({ title: () => `${page.value?.title} · Mateus Knelsen` })
 </script>
 
 <template>

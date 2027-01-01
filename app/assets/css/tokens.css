@@ -32,7 +32,9 @@
   --space-xl: 4rem;
 
   /* Layout */
-  --viewport-section: 100vh;
+  /* svh: the visible height with mobile browser bars shown. 100vh is taller
+     than the screen on mobile; dvh resizes while scrolling and jitters. */
+  --viewport-section: 100svh;
   --content-max-width: 1220px;
   --page-gutter: 30px;
 
@@ -77,6 +79,29 @@ img {
   text-transform: uppercase;
 }
 
+/* Text written in the markdown files */
+.prose > div > :first-child,
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > div > :last-child,
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose a {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose blockquote {
+  margin: var(--space-lg) 0 0;
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--color-border);
+}
+
 /* Scroll-chain page transitions (see app/layouts/default.vue) */
 .scroll-next-enter-active,
 .scroll-next-leave-active,
@@ -87,32 +112,23 @@ img {
   inset: 0;
   overflow: hidden;
   width: 100%;
+  /* Fixed elements inside belong to the sliding page from the first frame. */
+  will-change: transform;
 }
 
 .scroll-next-enter-from {
   transform: translateY(100%);
 }
 
-/* The leaving page is pulled out of normal document flow (position: fixed)
-   for the animation, which would otherwise reset it to its own top — losing
-   whatever scroll position the user was actually at. `--frozen-scroll` is set
-   in app/layouts/default.vue (onBeforeLeave, while the real scroll position
-   is still readable) and baked in as the starting offset, so the slide-out
-   continues from exactly where the page visually was. */
-.scroll-next-leave-from {
-  transform: translateY(calc(-1 * var(--frozen-scroll, 0px)));
-}
-
+/* The leaving page keeps its scroll position by scrolling its own (fixed,
+   viewport-sized) box — see onLeave in app/layouts/default.vue — so both
+   pages travel exactly one viewport height, together. */
 .scroll-next-leave-to {
-  transform: translateY(calc(-100% - var(--frozen-scroll, 0px)));
-}
-
-.scroll-prev-leave-from {
-  transform: translateY(calc(-1 * var(--frozen-scroll, 0px)));
+  transform: translateY(-100%);
 }
 
 .scroll-prev-leave-to {
-  transform: translateY(calc(100% - var(--frozen-scroll, 0px)));
+  transform: translateY(100%);
 }
 
 /* The entering page (scrolling up into the previous item) is bottom-anchored

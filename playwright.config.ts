@@ -21,6 +21,11 @@ export default defineConfig<ConfigOptions>({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium', use: {
+      ...devices['Desktop Chrome'],
+      // No WebGL: CI has no graphics card, and drawing the background shader
+      // on its CPU is too slow for the tests that depend on scroll timing.
+      launchOptions: { args: ['--disable-3d-apis'] },
+    } },
   ],
 })

@@ -1,3 +1,5 @@
+import { isNavigationFailure, NavigationFailureType } from 'vue-router'
+
 export interface ChainEntry {
   path: string
   title: string
@@ -6,8 +8,8 @@ export interface ChainEntry {
 export async function useChainSequence() {
   return useAsyncData('chain-sequence', async () => {
     const [projects, artworks] = await Promise.all([
-      queryCollection('projects').order('order', 'ASC').all(),
-      queryCollection('artworks').order('order', 'ASC').all(),
+      queryCollection('projects').select('slug', 'title', 'order').order('order', 'ASC').all(),
+      queryCollection('artworks').select('slug', 'title', 'order').order('order', 'ASC').all(),
     ])
 
     return [
@@ -33,22 +35,37 @@ export async function useScrollChainNavigation() {
   const isNavigating = useIsChainNavigating()
   const { data: sequence } = await useChainSequence()
 
-  async function navigate(dir: 'up' | 'down') {
-    if (isNavigating.value) return
-    const seq = sequence.value
-    if (!seq) return
+  function neighbour(dir: 'up' | 'down') {
+    const seq = sequence.value ?? []
     const currentIndex = seq.findIndex(entry => entry.path === route.path)
-    if (currentIndex === -1) return
-    const targetIndex = dir === 'down' ? currentIndex + 1 : currentIndex - 1
-    if (targetIndex < 0 || targetIndex >= seq.length) return
+    if (currentIndex === -1) return undefined
+    return seq[dir === 'down' ? currentIndex + 1 : currentIndex - 1]
+  }
+
+  function canNavigate(dir: 'up' | 'down') {
+    return !isNavigating.value && !!neighbour(dir)
+  }
+
+  async function navigate(dir: 'up' | 'down') {
+    const target = neighbour(dir)
+    if (isNavigating.value || !target) return
 
     isNavigating.value = true
     direction.value = dir
-    await navigateTo(seq[targetIndex]?.path ?? '/')
-    setTimeout(() => {
-      isNavigating.value = false
-    }, 700)
+    let failed = true
+    try {
+      const failure = await navigateTo(target.path)
+      // Duplicated: the same page is already on its way, just slow to load.
+      failed = !!failure && !isNavigationFailure(failure, NavigationFailureType.duplicated)
+    }
+    finally {
+      // The page transition clears the direction, but without one nothing would.
+      if (failed) direction.value = null
+      setTimeout(() => {
+        isNavigating.value = false
+      }, 700)
+    }
   }
 
-  return { navigate, direction }
+  return { navigate, canNavigate, direction }
 }

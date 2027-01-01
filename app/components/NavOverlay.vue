@@ -1,13 +1,9 @@
 <script setup lang="ts">
 const { isOpen, close } = useNavOverlay()
 
-const { data: projects } = await useAsyncData('nav-projects', () =>
-  queryCollection('projects').order('order', 'ASC').all(),
-)
-
-const { data: artworks } = await useAsyncData('nav-artworks', () =>
-  queryCollection('artworks').order('order', 'ASC').all(),
-)
+const { data: sequence } = await useChainSequence()
+const projects = computed(() => sequence.value?.filter(({ path }) => path.startsWith('/projects/')))
+const artworks = computed(() => sequence.value?.filter(({ path }) => path.startsWith('/artworks/')))
 
 const STAGGER_MS = 40
 
@@ -53,8 +49,8 @@ function itemDelay(index: number) {
           </p>
           <NuxtLink
             v-for="(project, index) in projects"
-            :key="project.slug"
-            :to="`/projects/${project.slug}`"
+            :key="project.path"
+            :to="project.path"
             class="nav-overlay__link"
             :style="itemDelay(index + 1)"
             @click="close"
@@ -69,8 +65,8 @@ function itemDelay(index: number) {
           </p>
           <NuxtLink
             v-for="(artwork, index) in artworks"
-            :key="artwork.slug"
-            :to="`/artworks/${artwork.slug}`"
+            :key="artwork.path"
+            :to="artwork.path"
             class="nav-overlay__link"
             :style="itemDelay(index + 1)"
             @click="close"

@@ -6,14 +6,16 @@ import { useNextInChain } from '~/composables/useNextInChain'
 // Project B -> Artwork A -> Contact.
 mockNuxtImport('queryCollection', () => {
   return (name: 'projects' | 'artworks') => ({
-    order: () => ({
-      all: async () =>
-        name === 'projects'
-          ? [
-              { slug: 'a', title: 'Project A', order: 1 },
-              { slug: 'b', title: 'Project B', order: 2 },
-            ]
-          : [{ slug: 'a', title: 'Artwork A', order: 1 }],
+    select: () => ({
+      order: () => ({
+        all: async () =>
+          name === 'projects'
+            ? [
+                { slug: 'a', title: 'Project A', order: 1 },
+                { slug: 'b', title: 'Project B', order: 2 },
+              ]
+            : [{ slug: 'a', title: 'Artwork A', order: 1 }],
+      }),
     }),
   })
 })

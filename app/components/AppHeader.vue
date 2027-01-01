@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const { isOpen, toggle } = useNavOverlay();
+
+const motionPaused = useMotionPaused();
+const route = useRoute();
+// The pages with a moving background or silent videos.
+const hasMotion = computed(() => route.path === "/" || route.path.startsWith("/projects/"));
 </script>
 
 <template>
@@ -14,6 +19,19 @@ const { isOpen, toggle } = useNavOverlay();
     >
       <Logo :color="isOpen ? 'dark' : 'light'" />
     </NuxtLink>
+    <button
+      v-if="hasMotion && !isOpen"
+      type="button"
+      class="app-header__motion"
+      :aria-label="motionPaused ? 'Play motion' : 'Pause motion'"
+      :title="motionPaused ? 'Play motion' : 'Pause motion'"
+      @click="motionPaused = !motionPaused"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path v-if="motionPaused" d="M8 5.5v13l10-6.5z" />
+        <path v-else d="M9 6v12M15 6v12" />
+      </svg>
+    </button>
     <button
       type="button"
       class="app-header__toggle"
@@ -105,6 +123,31 @@ const { isOpen, toggle } = useNavOverlay();
   width: 28px;
   height: 25px;
   color: inherit;
+}
+
+.app-header__motion {
+  width: 24px;
+  height: 24px;
+  margin: 0 var(--space-md) 0 auto;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app-header__motion svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+/* Nothing moves by itself then. */
+@media (prefers-reduced-motion: reduce) {
+  .app-header__motion {
+    display: none;
+  }
 }
 
 .app-header__toggle {

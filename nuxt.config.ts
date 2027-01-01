@@ -6,11 +6,17 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "@vercel/analytics/nuxt",
   ],
+  app: {
+    head: {
+      title: "Mateus Knelsen",
+      htmlAttrs: { lang: "en" },
+    },
+  },
   css: ["~/assets/css/tokens.css"],
   fonts: {
     families: [
       { name: "EB Garamond", provider: "google" },
-      { name: "Hanken Grotesk", provider: "google" },
+      { name: "Hanken Grotesk", provider: "google", weights: ["300 700"] },
     ],
   },
   devtools: { enabled: true },

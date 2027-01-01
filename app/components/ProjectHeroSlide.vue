@@ -1,34 +1,29 @@
 <script setup lang="ts">
 defineProps<{
-  heroImage: string
-  tagline: string
-  description: string
-  tags: string[]
+  heading: string
+  subtitle?: string
+  year?: string
+  tags?: string[]
   liveUrl?: string
 }>()
-
-const imageFailed = ref(false)
 </script>
 
 <template>
   <section class="project-hero-slide">
-    <div class="project-hero-slide__media">
-      <NuxtImg
-        v-if="!imageFailed"
-        :src="heroImage"
-        alt=""
-        @error="imageFailed = true"
-      />
-    </div>
-    <div class="project-hero-slide__vignette" />
-
     <div class="project-hero-slide__content">
-      <h2 class="project-hero-slide__tagline">{{ tagline }}</h2>
+      <div>
+        <h1 class="project-hero-slide__heading">{{ heading }}</h1>
+        <p v-if="subtitle || year" class="label project-hero-slide__meta">
+          {{ [subtitle, year].filter(Boolean).join(', ') }}
+        </p>
+      </div>
 
       <div class="project-hero-slide__details">
-        <p class="project-hero-slide__description">{{ description }}</p>
+        <div class="project-hero-slide__description prose">
+          <slot />
+        </div>
 
-        <div v-if="tags.length" class="project-hero-slide__tags">
+        <div v-if="tags?.length" class="project-hero-slide__tags">
           <TagPill v-for="tag in tags" :key="tag">{{ tag }}</TagPill>
         </div>
 
@@ -46,27 +41,6 @@ const imageFailed = ref(false)
   align-items: flex-end;
   padding: var(--page-gutter);
   padding-bottom: var(--space-xl);
-  overflow: hidden;
-}
-
-.project-hero-slide__media,
-.project-hero-slide__vignette {
-  position: absolute;
-  inset: 0;
-}
-
-.project-hero-slide__media {
-  background: var(--color-bg-elevated);
-}
-
-.project-hero-slide__media :deep(img) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.project-hero-slide__vignette {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, var(--color-vignette) 100%);
 }
 
 .project-hero-slide__content {
@@ -79,7 +53,25 @@ const imageFailed = ref(false)
   margin: 0 auto;
 }
 
-.project-hero-slide__tagline {
+/* Darkens the image behind the text, and scrolls along with it. Together with
+   the overlay in ProjectBackground, it keeps the muted text at 4.5:1 contrast
+   even over pure white. */
+.project-hero-slide__content::before {
+  --fade: 10rem;
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fade)) calc(50% - 50vw);
+  z-index: -1;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.52) var(--fade),
+    rgba(0, 0, 0, 0.52) calc(100% - var(--fade)),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.project-hero-slide__heading {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: var(--text-display);
@@ -87,6 +79,13 @@ const imageFailed = ref(false)
   margin: 0;
   max-width: 22rem;
   min-width: 0;
+}
+
+.project-hero-slide__meta {
+  color: var(--color-fg-muted);
+  margin: var(--space-xs) 0 0;
+  font-weight: 300;
+  letter-spacing: 0.02em;
 }
 
 .project-hero-slide__details {
@@ -100,7 +99,6 @@ const imageFailed = ref(false)
 
 .project-hero-slide__description {
   color: var(--color-fg-muted);
-  margin: 0;
 }
 
 .project-hero-slide__tags {

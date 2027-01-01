@@ -14,3 +14,10 @@ test('opening the nav overlay and navigating to a project closes it', async ({ p
   await page.waitForURL('**/projects/josquin-des-prez')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 })
+
+test('a link opens the next project at its top', async ({ page, goto }) => {
+  await goto('/projects/josquin-des-prez', { waitUntil: 'hydration' })
+  await page.locator('.project-credits-slide__next').click()
+  await page.waitForURL('**/projects/your-story-matters')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+})

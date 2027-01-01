@@ -28,4 +28,19 @@ describe('AppHeader', () => {
     expect(toggle.attributes('aria-label')).toBe('Close menu')
     expect(toggle.classes()).toContain('is-open')
   })
+
+  it('offers to pause motion only where something moves and the menu is closed', async () => {
+    const home = await mountSuspended(AppHeader, { route: '/' })
+    const button = home.get('.app-header__motion')
+    expect(button.attributes('aria-label')).toBe('Pause motion')
+    await button.trigger('click')
+    expect(button.attributes('aria-label')).toBe('Play motion')
+    await button.trigger('click')
+    await home.get('.app-header__toggle').trigger('click')
+    expect(home.find('.app-header__motion').exists()).toBe(false)
+    useNavOverlay().close()
+
+    const contact = await mountSuspended(AppHeader, { route: '/contact' })
+    expect(contact.find('.app-header__motion').exists()).toBe(false)
+  })
 })

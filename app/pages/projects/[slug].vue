@@ -11,6 +11,8 @@ if (!project.value) {
 }
 
 const { next } = await useNextInChain(`/projects/${slug}`)
+
+useHead({ title: () => `${project.value?.title} · Mateus Knelsen` })
 </script>
 
 <template>

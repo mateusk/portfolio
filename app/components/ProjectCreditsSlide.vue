@@ -1,8 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  client?: string
-  developedAt?: string
-  designCredits?: string
+  credits?: { role: string, name: string }[]
   nextTitle?: string
   nextPath?: string
 }>()
@@ -10,18 +8,10 @@ defineProps<{
 
 <template>
   <section class="project-credits-slide">
-    <dl v-if="client || developedAt || designCredits" class="project-credits-slide__list">
-      <template v-if="client">
-        <dt class="label">Client</dt>
-        <dd>{{ client }}</dd>
-      </template>
-      <template v-if="developedAt">
-        <dt class="label">Developed at</dt>
-        <dd>{{ developedAt }}</dd>
-      </template>
-      <template v-if="designCredits">
-        <dt class="label">Design</dt>
-        <dd>{{ designCredits }}</dd>
+    <dl v-if="credits?.length" class="project-credits-slide__list">
+      <template v-for="credit in credits" :key="credit.role">
+        <dt class="label">{{ credit.role }}</dt>
+        <dd>{{ credit.name }}</dd>
       </template>
     </dl>
 
@@ -86,6 +76,16 @@ defineProps<{
   .project-credits-slide__next {
     align-self: flex-start;
     text-align: left;
+  }
+
+  .project-credits-slide__list {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-xl);
+  }
+
+  .project-credits-slide__list dd {
+    margin-bottom: var(--space-xs);
   }
 }
 </style>

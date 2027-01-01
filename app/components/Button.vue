@@ -25,6 +25,7 @@ withDefaults(defineProps<{
 .button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-md);
   padding: 0.9rem 1.75rem;
   border-radius: 999px;
