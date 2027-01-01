@@ -11,6 +11,10 @@ order: 3
 video: https://youtu.be/OAmxyh1z_pA
 heroImage: /images/artworks/gude/pyramid-and-visitor.webp
 gallery:
+  - image: /images/artworks/gude/pyramid.jpg
+    alt: Glass pyramid showing the image of a house, with a projector above it
+    width: 1343
+    height: 943
   - image: /images/artworks/gude/visitor.webp
     alt: Visitor looking into the glass pyramid
     width: 1440
