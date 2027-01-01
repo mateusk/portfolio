@@ -1,6 +1,6 @@
 ---
-slug: victoria-pavillion
-title: "Victoria Pavillion"
+slug: victoria-pavilion
+title: "Victoria Pavilion"
 year: "2018"
 tags:
   - Interactive Installation
@@ -8,29 +8,29 @@ tags:
   - Projections
   - Mobile App
 order: 5
-heroImage: /images/projects/victoria-pavillion/striped-screens.jpg
+heroImage: /images/projects/victoria-pavilion/striped-screens.jpg
 gallery:
-  - image: /images/projects/victoria-pavillion/striped-screens.jpg
+  - image: /images/projects/victoria-pavilion/striped-screens.jpg
     alt: Dark hall with screens showing striped, colourful graphics
     width: 1920
     height: 1079
-  - image: /images/projects/victoria-pavillion/victoria-logo.jpg
+  - image: /images/projects/victoria-pavilion/victoria-logo.jpg
     alt: Black and white projections with the Victoria logo
     width: 1920
     height: 1080
-  - image: /images/projects/victoria-pavillion/azul-maya.jpg
+  - image: /images/projects/victoria-pavilion/azul-maya.jpg
     alt: Turquoise projections with the words Azul Maya
     width: 1920
     height: 1080
-  - image: /images/projects/victoria-pavillion/visitors.jpg
+  - image: /images/projects/victoria-pavilion/visitors.jpg
     alt: Silhouettes of visitors among the projection screens
     width: 1920
     height: 1080
-  - image: /images/projects/victoria-pavillion/skulls.jpg
+  - image: /images/projects/victoria-pavilion/skulls.jpg
     alt: Visitors in front of a projection of decorated skulls
     width: 1920
     height: 1080
-  - image: /images/projects/victoria-pavillion/flowers.jpg
+  - image: /images/projects/victoria-pavilion/flowers.jpg
     alt: Screens showing large yellow flowers
     width: 1920
     height: 1080
