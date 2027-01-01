@@ -47,7 +47,13 @@ const tickCount = computed(() => 2 + framedSlides.value.length + floatingImages.
     />
 
     <div v-if="project.loopVideo" class="project-case-study__loop">
-      <VideoPlayer :src="project.loopVideo" :title="`Video of ${project.title}`" :controls="false" loop />
+      <NuxtImg
+        :src="project.loopVideo.image"
+        alt=""
+        sizes="sm:100vw md:100vw lg:100vw xl:1220px"
+        loading="lazy"
+      />
+      <VideoPlayer :src="project.loopVideo.src" :title="`Video of ${project.title}`" :controls="false" loop />
     </div>
 
     <section
@@ -98,10 +104,10 @@ const tickCount = computed(() => 2 + framedSlides.value.length + floatingImages.
   aspect-ratio: 16 / 9;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .project-case-study__loop {
-    display: none;
-  }
+.project-case-study__loop :deep(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .project-case-study__gallery-slide {

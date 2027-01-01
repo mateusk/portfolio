@@ -31,4 +31,4 @@ images:
 
 A performer (Paloma) walks through the crowd, and carries with her a special suit that allows her face turn into those of the people who cross her path.
 
-The suit contains a camera, a projector and a microcomputer, running a software specially developed for the perfomance. The software recognises faces being captured by the camera and stores video frames in a memory. This database of face images is projected on the performer's face. For the FILE and SPUrban festivals, the face images were also displayed on the monumental LED facade of the SESI building, in the Paulista Avenue.
+The suit contains a camera, a projector and a microcomputer, running a software specially developed for the performance. The software recognises faces being captured by the camera and stores video frames in a memory. This database of face images is projected on the performer's face. For the FILE and SPUrban festivals, the face images were also displayed on the monumental LED facade of the SESI building, in the Paulista Avenue.

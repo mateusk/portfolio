@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const nuxtApp = useNuxtApp();
 const direction = useScrollDirection();
-const { navigate } = await useScrollChainNavigation();
+const { navigate, canNavigate } = await useScrollChainNavigation();
 
 function isAtBottom() {
   return (
@@ -66,6 +66,12 @@ function unlockWheel() {
   resetBoundaryAccum();
 }
 
+function changePage(dir: "down" | "up", delta: number) {
+  if (!canNavigate(dir)) return resetBoundaryAccum();
+  lockWheel(delta);
+  nuxtApp.runWithContext(() => navigate(dir));
+}
+
 function onWheel(event: WheelEvent) {
   if (wheelLocked) {
     if (direction.value) flick.follow(event.deltaY);
@@ -86,16 +92,14 @@ function onWheel(event: WheelEvent) {
     boundaryDir = "down";
     boundaryAccum += event.deltaY;
     if (boundaryAccum >= BOUNDARY_TRIGGER_PX) {
-      lockWheel(event.deltaY);
-      nuxtApp.runWithContext(() => navigate("down"));
+      changePage("down", event.deltaY);
     }
   } else if (event.deltaY < 0 && isAtTop()) {
     if (boundaryDir !== "up") resetBoundaryAccum();
     boundaryDir = "up";
     boundaryAccum += -event.deltaY;
     if (boundaryAccum >= BOUNDARY_TRIGGER_PX) {
-      lockWheel(event.deltaY);
-      nuxtApp.runWithContext(() => navigate("up"));
+      changePage("up", event.deltaY);
     }
   } else {
     resetBoundaryAccum();
@@ -168,10 +172,9 @@ const pageTransition = computed(() => ({
     resetBoundaryAccum();
     const dir = direction.value;
     direction.value = null;
-    if (!dir) return;
     // Give layout a tick to settle back into normal flow before measuring.
     await nextTick();
-    // Going down, always land on the page's top: anything left over in the
+    // Going down, or through a link, always land on the page's top: anything left over in the
     // window scroll would otherwise show the new page partly scrolled.
     window.scrollTo(
       0,
@@ -185,6 +188,8 @@ const pageTransition = computed(() => ({
   <div>
     <AppHeader />
     <NavOverlay />
-    <NuxtPage :transition="pageTransition" />
+    <main>
+      <NuxtPage :transition="pageTransition" />
+    </main>
   </div>
 </template>

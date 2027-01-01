@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
+import { createMemoryHistory, createRouter, NavigationFailureType } from 'vue-router'
 import { useScrollChainNavigation, useScrollDirection } from '~/composables/useScrollChain'
 
 // mockNuxtImport calls are hoisted above the rest of this file (like
@@ -14,8 +15,9 @@ import { useScrollChainNavigation, useScrollDirection } from '~/composables/useS
 // didn't preserve identity).
 const mockRoute = vi.hoisted(() => ({ path: '/' }))
 const navigateToMock = vi.hoisted(() =>
-  vi.fn(async (path: string) => {
+  vi.fn(async (path: string): Promise<unknown> => {
     mockRoute.path = path
+    return undefined
   }),
 )
 
@@ -24,14 +26,16 @@ const navigateToMock = vi.hoisted(() =>
 // logic produces exactly this shape from the mocked query.)
 mockNuxtImport('queryCollection', () => {
   return (name: 'projects' | 'artworks') => ({
-    order: () => ({
-      all: async () =>
-        name === 'projects'
-          ? [
-              { slug: 'a', title: 'Project A', order: 1 },
-              { slug: 'b', title: 'Project B', order: 2 },
-            ]
-          : [],
+    select: () => ({
+      order: () => ({
+        all: async () =>
+          name === 'projects'
+            ? [
+                { slug: 'a', title: 'Project A', order: 1 },
+                { slug: 'b', title: 'Project B', order: 2 },
+              ]
+            : [],
+      }),
     }),
   })
 })
@@ -41,6 +45,14 @@ mockNuxtImport('useRoute', () => {
 })
 
 mockNuxtImport('navigateTo', () => navigateToMock)
+
+async function realFailure(type: NavigationFailureType) {
+  const component = { render: () => null }
+  const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component }, { path: '/b', component }] })
+  await router.push('/')
+  if (type === NavigationFailureType.aborted) router.beforeEach(() => false)
+  return router.push(type === NavigationFailureType.aborted ? '/b' : '/')
+}
 
 describe('useScrollChainNavigation', () => {
   beforeEach(() => {
@@ -103,5 +115,31 @@ describe('useScrollChainNavigation', () => {
     await navigate('down') // currentPath is now /projects/b -> should proceed to /contact
     expect(navigateToMock).toHaveBeenCalledTimes(2)
     expect(navigateToMock).toHaveBeenLastCalledWith('/contact')
+  })
+
+  it('knows whether there is a page to go to', async () => {
+    const { canNavigate } = await useScrollChainNavigation()
+    expect([canNavigate('up'), canNavigate('down')]).toEqual([false, true])
+    mockRoute.path = '/contact'
+    expect([canNavigate('up'), canNavigate('down')]).toEqual([true, false])
+    mockRoute.path = '/about'
+    expect([canNavigate('up'), canNavigate('down')]).toEqual([false, false])
+  })
+
+  it('clears the direction when the navigation fails, so scrolling is not blocked', async () => {
+    navigateToMock.mockRejectedValueOnce(new Error('offline'))
+    const { navigate, direction } = await useScrollChainNavigation()
+    await expect(navigate('down')).rejects.toThrow('offline')
+    expect(direction.value).toBeNull()
+  })
+
+  it.each([
+    ['aborted', NavigationFailureType.aborted, null],
+    ['duplicated', NavigationFailureType.duplicated, 'down'],
+  ])('after an %s navigation, the direction is right', async (_, type, expected) => {
+    navigateToMock.mockResolvedValueOnce(await realFailure(type))
+    const { navigate, direction } = await useScrollChainNavigation()
+    await navigate('down')
+    expect(direction.value).toBe(expected)
   })
 })

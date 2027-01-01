@@ -57,4 +57,4 @@ Interactive and multimedia space for the Victoria Pavilion, presented during the
 
 Multiple projections and audio channels were synchronised in a maze-like hall with several mirrors, creating an immersive and intense audiovisual spectacle for visitors. The experience also included a mobile phone app which visitors could use to show their own pictures on the projections.
 
-As a member of a team of interaction designers and creative developers at [Cocolab](http://cocolab.mx/), I worked in the concepting and leaded the development of the audiovisual system and of the interactive features of the experience.
+As a member of a team of interaction designers and creative developers at [Cocolab](http://cocolab.mx/), I worked in the concepting and led the development of the audiovisual system and of the interactive features of the experience.

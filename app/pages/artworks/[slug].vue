@@ -9,6 +9,8 @@ const { data: artwork } = await useAsyncData(`artwork-${slug}`, () =>
 if (!artwork.value) {
   throw createError({ statusCode: 404, statusMessage: 'Artwork not found', fatal: true })
 }
+
+useHead({ title: () => `${artwork.value?.title} · Mateus Knelsen` })
 </script>
 
 <template>

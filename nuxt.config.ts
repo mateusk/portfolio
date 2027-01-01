@@ -6,6 +6,12 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "@vercel/analytics/nuxt",
   ],
+  app: {
+    head: {
+      title: "Mateus Knelsen",
+      htmlAttrs: { lang: "en" },
+    },
+  },
   css: ["~/assets/css/tokens.css"],
   fonts: {
     families: [

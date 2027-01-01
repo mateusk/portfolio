@@ -80,7 +80,7 @@ function itemStyle(item: FloatingImage, index: number) {
         :alt="item.alt ?? ''"
         :width="item.width"
         :height="item.height"
-        sizes="90vw md:60vw"
+        sizes="sm:90vw md:60vw lg:60vw xl:60vw 2xl:60vw"
         loading="lazy"
         @error="failedImages.add(index)"
       />

@@ -8,17 +8,19 @@ import { useChainSequence } from '~/composables/useScrollChain'
 // useChainSequence assembles the sequence without silently reordering it.
 mockNuxtImport('queryCollection', () => {
   return (name: 'projects' | 'artworks') => ({
-    order: () => ({
-      all: async () =>
-        name === 'projects'
-          ? [
-              { slug: 'project-b', title: 'Project B', order: 2 },
-              { slug: 'project-a', title: 'Project A', order: 1 },
-            ]
-          : [
-              { slug: 'artwork-b', title: 'Artwork B', order: 2 },
-              { slug: 'artwork-a', title: 'Artwork A', order: 1 },
-            ],
+    select: () => ({
+      order: () => ({
+        all: async () =>
+          name === 'projects'
+            ? [
+                { slug: 'project-b', title: 'Project B', order: 2 },
+                { slug: 'project-a', title: 'Project A', order: 1 },
+              ]
+            : [
+                { slug: 'artwork-b', title: 'Artwork B', order: 2 },
+                { slug: 'artwork-a', title: 'Artwork A', order: 1 },
+              ],
+      }),
     }),
   })
 })

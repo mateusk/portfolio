@@ -32,9 +32,10 @@ export default defineContentConfig({
         order: z.number(),
         heroImage: z.string(),
         // YouTube or Vimeo links, or paths of video files.
-        // These two play silently in a loop. heroVideo covers heroImage.
+        // These two play silently in a loop, over heroImage and over their own
+        // image, which show while motion is paused.
         heroVideo: z.string().optional(),
-        loopVideo: z.string().optional(),
+        loopVideo: z.object({ src: z.string(), image: z.string() }).optional(),
         // This one has controls.
         video: z.string().optional(),
         // Images with a device are shown in its frame, the others float.

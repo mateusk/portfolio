@@ -19,6 +19,10 @@ const props = withDefaults(defineProps<{
   zoom: 1,
 })
 
+// The still image behind a silent video shows while motion is paused.
+const motionPaused = useMotionPaused()
+const visible = computed(() => props.controls || !motionPaused.value)
+
 // Undefined for video files.
 const embedUrl = computed(() => {
   const { controls, loop } = props
@@ -32,7 +36,7 @@ const embedUrl = computed(() => {
       // YouTube only loops playlists, so the video becomes a playlist of one.
       ...(loop && { loop: '1', playlist: id }),
     })
-    return `https://www.youtube-nocookie.com/embed/${id}${params.size ? `?${params}` : ''}`
+    return `https://www.youtube-nocookie.com/embed/${id}${params.toString() && `?${params}`}`
   }
 
   if (/(^|\.)vimeo\.com$/.test(url.hostname)) {
@@ -52,6 +56,7 @@ const embedUrl = computed(() => {
 
 <template>
   <div
+    v-if="visible"
     class="video-player"
     :class="{ 'video-player--cover': !controls }"
     :style="{ '--aspect-ratio': aspectRatio, '--zoom': zoom }"

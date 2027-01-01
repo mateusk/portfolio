@@ -9,7 +9,7 @@ defineProps<{
 <template>
   <section class="artwork-showcase">
     <div class="artwork-showcase__intro">
-      <h2>{{ artwork.title }}</h2>
+      <h1>{{ artwork.title }}</h1>
       <ContentRenderer class="artwork-showcase__description prose" :value="artwork" />
       <dl v-if="artwork.medium || artwork.year" class="artwork-showcase__meta">
         <template v-if="artwork.medium">
@@ -49,7 +49,7 @@ defineProps<{
   max-width: 36rem;
 }
 
-.artwork-showcase__intro h2 {
+.artwork-showcase__intro h1 {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: var(--text-display);

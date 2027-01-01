@@ -8,6 +8,8 @@ const props = defineProps<{
 }>()
 
 const ZOOM_OUT_SCREENS = 1
+// On portrait phones the image is as tall as the screen, so much wider than it.
+const HERO_SIZES = 'sm:250vw md:100vw lg:100vw xl:100vw 2xl:100vw'
 
 const img = useImage()
 // Blurred anyway, so a modest size is plenty.
@@ -46,13 +48,16 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="project-background" :style="{ '--progress': progress }" aria-hidden="true">
-    <ShaderBackground :images="shaderImages" />
-    <div class="project-background__hero">
+    <ShaderBackground :images="shaderImages" :covered="progress === 0" />
+    <div v-show="progress < 1" class="project-background__hero">
       <div class="project-background__media">
         <NuxtImg
           v-if="!imageFailed"
           :src="image"
           alt=""
+          :sizes="HERO_SIZES"
+          quality="75"
+          :preload="{ fetchPriority: 'high' }"
           @error="imageFailed = true"
         />
         <VideoPlayer v-if="video" :src="video" title="" :controls="false" loop />
@@ -97,7 +102,8 @@ onBeforeUnmount(() => {
 }
 
 .project-background__vignette {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 100%);
+  /* ProjectHeroSlide darkens the area behind its text further. */
+  background: rgba(0, 0, 0, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

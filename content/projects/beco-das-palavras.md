@@ -30,7 +30,7 @@ credits:
     name: Carlos Oliveira
 ---
 
-The interactive Installation *Beco das Palavras* was one of the main interactive installations of the [Portuguese Language Museum](http://museudalinguaportuguesa.org.br/en/)’s permanent exhibition. It was an etymology game: visitors could join pieces of words by waving their hands in the air, to form an specific word and watch an animations about its origin. There were more than 120 animations, and a sophisticated and intuitive interaction design. The installation room also included projections of generative animated words all around the game tables.
+The interactive Installation *Beco das Palavras* was one of the main interactive installations of the [Portuguese Language Museum](http://museudalinguaportuguesa.org.br/en/)’s permanent exhibition. It was an etymology game: visitors could join pieces of words by waving their hands in the air, to form a specific word and watch an animation about its origin. There were more than 120 animations, and a sophisticated and intuitive interaction design. The installation room also included projections of generative animated words all around the game tables.
 
 As a creative developer, I worked on the generative visuals of the installation room, installed as a series of projection mappings and a multi-channel sound system.
 

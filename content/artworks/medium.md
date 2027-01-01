@@ -33,9 +33,9 @@ images:
 
 Sound installation developed during the *Espectro del Espectro* art residency in Espectro Electromagnético, Mexico City, 2017.
 
-The residency took place in a former Christian foster home for women. Many of them came from other cities and pueblos runnning away from troubled family, social and economic backgrounds, in a search for a better life in the big city. The house had a basement full of abandoned personal objects and furniture from the people who lived there prior to the house shut down in the 1990's.
+The residency took place in a former Christian foster home for women. Many of them came from other cities and pueblos running away from troubled family, social and economic backgrounds, in a search for a better life in the big city. The house had a basement full of abandoned personal objects and furniture from the people who lived there prior to the house shut down in the 1990's.
 
-The piece consists of a hacked cassette tape recorder controlled by a microcomputer and electromagnetic sensors placed in the house basement. The erasing heads of the tape deck were hacked to cause variation of the magnetic field appied to the tapes. The result is that while recording, the deck would not completely erase previous tracks, which created a composition of layered sounds in different qualities and textures. The recordings from the basement sounds were amplified in the installation space. Recordings were triggered by changes in the electromagnetic field (it is said that 'ghost' activity causes such disturbances). Installation included personal objects and furniture found in the house.
+The piece consists of a hacked cassette tape recorder controlled by a microcomputer and electromagnetic sensors placed in the house basement. The erasing heads of the tape deck were hacked to cause variation of the magnetic field applied to the tapes. The result is that while recording, the deck would not completely erase previous tracks, which created a composition of layered sounds in different qualities and textures. The recordings from the basement sounds were amplified in the installation space. Recordings were triggered by changes in the electromagnetic field (it is said that 'ghost' activity causes such disturbances). Installation included personal objects and furniture found in the house.
 
 > me·di·um | ˈmēdēǝm | noun
 >

@@ -9,6 +9,14 @@ const props = defineProps<{
 
 const imageFailed = ref(false)
 
+// About as wide as each screen is drawn.
+const sizes = computed(() => ({
+  desktop: 'sm:90vw md:90vw lg:900px',
+  laptop: 'sm:60vw md:60vw lg:60vw xl:60vw 2xl:60vw',
+  tablet: 'sm:90vw md:90vw lg:850px',
+  phone: 'sm:280px',
+})[props.device])
+
 // Pictures with a transparent screen, laid over the image. 'desktop' is a
 // plain browser window drawn in CSS.
 const frame = computed(() => props.device === 'desktop' ? undefined : `/images/frames/${props.device}.webp`)
@@ -26,11 +34,13 @@ const frame = computed(() => props.device === 'desktop' ? undefined : `/images/f
         v-if="!imageFailed"
         :src="image"
         :alt="alt ?? ''"
+        :sizes="sizes"
+        loading="lazy"
         @error="imageFailed = true"
       />
       <VideoPlayer v-if="video" v-bind="video" :title="alt ?? ''" :controls="false" loop />
     </div>
-    <img v-if="frame" class="device-mockup__frame" :src="frame" alt="">
+    <img v-if="frame" class="device-mockup__frame" :src="frame" alt="" loading="lazy">
   </div>
 </template>
 

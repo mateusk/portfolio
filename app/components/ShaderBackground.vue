@@ -1,7 +1,13 @@
 <script setup lang="ts">
 // Image URLs to cycle through, in random order. Ones that fail to load are
 // skipped; with none left, the background stays a plain grainy gray.
-const props = defineProps<{ images: string[] }>()
+const props = defineProps<{
+  images: string[]
+  /** Something opaque hides the background, so drawing it would be wasted. */
+  covered?: boolean
+}>()
+
+const motionPaused = useMotionPaused()
 
 // Timings in seconds.
 const HOLD = 18
@@ -289,10 +295,12 @@ onMounted(() => {
   resizeObserver.observe(root)
   resize()
 
+  let noImages = false
   const nextImage = createImageQueue(props.images, loadImage)
 
   async function loadNext() {
     const bitmap = await nextImage()
+    noImages = !bitmap
     if (bitmap && !disposed) to = createSlide(context, bitmap)
     bitmap?.close()
   }
@@ -311,15 +319,10 @@ onMounted(() => {
   let hold = 0
   let duration = FIRST_FADE_IN
   let lastMs = performance.now()
+  let drawnTime = -1
   loadNext()
 
-  function tick(nowMs: number) {
-    rafId = requestAnimationFrame(tick)
-    const elapsedMs = nowMs - lastMs
-    if (elapsedMs < FRAME_MS - 2) return
-    lastMs = nowMs
-    // Capped, so coming back to a hidden tab resumes instead of jumping ahead.
-    const delta = Math.min(elapsedMs / 1000, 0.1)
+  function advance(delta: number) {
     time += delta
     from.age += delta
 
@@ -338,7 +341,21 @@ onMounted(() => {
         loadNext()
       }
     }
-    draw()
+  }
+
+  function tick(nowMs: number) {
+    rafId = requestAnimationFrame(tick)
+    const elapsedMs = nowMs - lastMs
+    if (elapsedMs < FRAME_MS - 2) return
+    lastMs = nowMs
+    // Capped, so coming back to a hidden tab resumes instead of jumping ahead.
+    const delta = Math.min(elapsedMs / 1000, 0.1)
+    // The first image still fades in while paused, so there is something to see.
+    if (!motionPaused.value || (duration === FIRST_FADE_IN && !noImages)) advance(delta)
+    if (!props.covered && time !== drawnTime) {
+      draw()
+      drawnTime = time
+    }
   }
 
   rafId = requestAnimationFrame(tick)

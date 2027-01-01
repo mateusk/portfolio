@@ -12,7 +12,7 @@ defineProps<{
   <section class="project-hero-slide">
     <div class="project-hero-slide__content">
       <div>
-        <h2 class="project-hero-slide__heading">{{ heading }}</h2>
+        <h1 class="project-hero-slide__heading">{{ heading }}</h1>
         <p v-if="subtitle || year" class="label project-hero-slide__meta">
           {{ [subtitle, year].filter(Boolean).join(', ') }}
         </p>
@@ -51,6 +51,24 @@ defineProps<{
   width: 100%;
   max-width: var(--content-max-width);
   margin: 0 auto;
+}
+
+/* Darkens the image behind the text, and scrolls along with it. Together with
+   the overlay in ProjectBackground, it keeps the muted text at 4.5:1 contrast
+   even over pure white. */
+.project-hero-slide__content::before {
+  --fade: 10rem;
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fade)) calc(50% - 50vw);
+  z-index: -1;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.52) var(--fade),
+    rgba(0, 0, 0, 0.52) calc(100% - var(--fade)),
+    transparent
+  );
+  pointer-events: none;
 }
 
 .project-hero-slide__heading {

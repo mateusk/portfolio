@@ -11,7 +11,9 @@ tags:
 order: 3
 heroImage: /images/projects/your-data-mirror/hero.jpg
 heroVideo: https://player.vimeo.com/video/706913533
-loopVideo: https://player.vimeo.com/video/697444200
+loopVideo:
+  src: https://player.vimeo.com/video/697444200
+  image: /images/projects/your-data-mirror/every-step-leaves-a-trace.webp
 gallery:
   - image: /images/projects/your-data-mirror/image-grid.webp
     alt: Grid of news and social media pictures
